@@ -25,6 +25,6 @@ After changing `Code.gs`, use Deploy → Manage deployments → edit → New ver
 
 ## Notes
 
-- Each browser gets a random key and token in `localStorage`; only that browser can change or remove its answer.
+- Anyone can edit an answer: typing an existing name in My drinks, or Edit on a card, loads it into the form. Saving under an existing name updates that answer instead of adding a duplicate.
 - The host removes answers by deleting rows in the Sheet.
 - The answers are public to anyone with the page URL.

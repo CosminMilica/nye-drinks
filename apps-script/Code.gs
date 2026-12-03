@@ -23,18 +23,15 @@ function doPost(e) {
     return json_({ ok: false, error: 'bad_json' });
   }
   const key = String(body.key || '');
-  const token = String(body.token || '');
-  if (!/^g[0-9a-f]{16}$/.test(key) || !/^[0-9a-f]{32}$/.test(token)) {
-    return json_({ ok: false, error: 'bad_identity' });
-  }
+  if (!/^g[0-9a-f]{16}$/.test(key)) return json_({ ok: false, error: 'bad_identity' });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const ss = book_();
     switch (body.action) {
-      case 'save': return saveGuest_(ss, key, token, body.guest);
-      case 'delete': return deleteGuest_(ss, key, token);
+      case 'save': return saveGuest_(ss, key, body.guest);
+      case 'delete': return deleteGuest_(ss, key);
       case 'item_save': return saveItems_(ss, [body.item]);
       case 'items_add': return saveItems_(ss, Array.isArray(body.items) ? body.items.slice(0, 50) : []);
       case 'item_delete': return deleteItem_(ss, String(body.id || ''));
@@ -47,16 +44,16 @@ function doPost(e) {
 
 // ---------- guests ----------
 
-function saveGuest_(ss, key, token, raw) {
-  const sheet = sheet_(ss, GUESTS_SHEET, GUEST_HEADERS, false);
-  const rows = readRows_(sheet);
-  const existing = rows.find(x => String(x.values[0]) === key);
-  const tokenHash = hash_(token);
-  if (existing && existing.values[1] !== tokenHash) return json_({ ok: false, error: 'not_yours' });
+function saveGuest_(ss, key, raw) {
   const g = cleanGuest_(raw);
   if (!g) return json_({ ok: false, error: 'bad_guest' });
+  const sheet = sheet_(ss, GUESTS_SHEET, GUEST_HEADERS, false);
+  const rows = readRows_(sheet).filter(x => x.values[0]);
+  const name = normName_(g.name);
+  const existing = rows.find(x => String(x.values[0]) === key) || rows.find(x => normName_(x.values[2]) === name);
+  const rowKey = existing ? String(existing.values[0]) : key;
   const row = [
-    key, tokenHash, g.name, JSON.stringify(g.picks), JSON.stringify(g.custom),
+    rowKey, existing ? existing.values[1] : '', g.name, JSON.stringify(g.picks), JSON.stringify(g.custom),
     g.amount === null ? '' : g.amount, g.driver, g.avoid, g.bring, g.notes, new Date(),
   ];
   if (existing) {
@@ -65,15 +62,18 @@ function saveGuest_(ss, key, token, raw) {
     if (rows.length >= MAX_GUESTS) return json_({ ok: false, error: 'full' });
     sheet.appendRow(row);
   }
+  return json_({ ok: true, key: rowKey });
+}
+
+function deleteGuest_(ss, key) {
+  const sheet = sheet_(ss, GUESTS_SHEET, GUEST_HEADERS, false);
+  const existing = readRows_(sheet).find(x => String(x.values[0]) === key);
+  if (existing) sheet.deleteRow(existing.row);
   return json_({ ok: true });
 }
 
-function deleteGuest_(ss, key, token) {
-  const sheet = sheet_(ss, GUESTS_SHEET, GUEST_HEADERS, false);
-  const existing = readRows_(sheet).find(x => String(x.values[0]) === key);
-  if (existing && existing.values[1] !== hash_(token)) return json_({ ok: false, error: 'not_yours' });
-  if (existing) sheet.deleteRow(existing.row);
-  return json_({ ok: true });
+function normName_(s) {
+  return String(s || '').replace(/^'/, '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 function toGuest_(v) {
@@ -210,10 +210,6 @@ function parse_(s, fallback) {
   } catch (err) {
     return fallback;
   }
-}
-
-function hash_(s) {
-  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8));
 }
 
 function json_(obj) {

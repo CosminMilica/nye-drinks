@@ -223,6 +223,9 @@ tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
 .mini-win { max-width: none; margin: 0; box-shadow: var(--out), 4px 4px 0 var(--panel-deep); }
 .video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; box-shadow: var(--in); padding: 2px; }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.edit-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--pressed); border: 1px solid var(--black); font-size: 13px; font-weight: bold; }
+.edit-bar span { flex: 1; min-width: 12rem; }
+.edit-bar.match { background: var(--yellow); }
 .sound-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 4px 3px; }
 .sound-row .sub { flex: 1; min-width: 12rem; }
 .progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -315,9 +318,17 @@ select.input { appearance: auto; }
           </div>
 
           <form class="box" id="form" autocomplete="off">
+            <div class="edit-bar" id="edit-bar" hidden>
+              <span id="edit-text"></span>
+              <button class="btn" type="button" id="new-answer">Start a new answer</button>
+            </div>
             <label class="field" for="f-name">Your name
               <input class="input" id="f-name" maxlength="40" placeholder="The name your friends call you">
             </label>
+            <div class="edit-bar match" id="name-match" hidden>
+              <span id="name-match-text"></span>
+              <button class="btn yellow" type="button" id="name-match-load">Load it</button>
+            </div>
             <div class="legend" aria-hidden="true">
               <span><i style="background: var(--pressed)"></i>Click once: I'd drink it</span>
               <span><i style="background: var(--yellow)"></i>Click twice: favorite</span>
@@ -516,7 +527,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
 
   const S = {
     id: null, guests: [], list: [], loaded: false, loadError: false, saving: false, busy: 0, listPending: false,
-    draft: blankDraft(), dirty: false, adopted: false,
+    draft: blankDraft(), dirty: false, adopted: false, editKey: null,
   };
 
   function identity() {
@@ -613,6 +624,9 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
       radios.append(el('label', { for: id }, input, el('div', {}, t, el('span', { text: s }))));
     });
     const bind = (sel, key) => $(sel).addEventListener('input', e => { S.draft[key] = e.target.value; markDirty(); });
+    $('#f-name').addEventListener('input', () => { clearTimeout(nameTimer); nameTimer = setTimeout(checkName, 400); });
+    $('#f-name').addEventListener('change', () => { clearTimeout(nameTimer); checkName(); });
+    $('#new-answer').addEventListener('click', startNew);
     bind('#f-name', 'name'); bind('#f-avoid', 'avoid'); bind('#f-bring', 'bring'); bind('#f-notes', 'notes');
     $('#f-driver').addEventListener('change', e => { S.draft.driver = e.target.checked; markDirty(); });
     $('#form').addEventListener('submit', e => { e.preventDefault(); save(); });
@@ -679,7 +693,56 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
     const n = $(sel); n.textContent = msg; n.className = 'status' + (kind ? ' ' + kind : '');
     if (msg) $('#sb-status').textContent = msg;
   }
-  function mine() { return S.guests.find(g => g.key === S.id.key) || null; }
+  function mine() { return S.guests.find(g => g.key === S.editKey) || null; }
+  function setEditKey(k) {
+    S.editKey = k;
+    try { localStorage.setItem('nye-edit', k); } catch (e) {}
+  }
+  function draftFrom(g) {
+    return {
+      name: g.name || '', picks: cleanPicks(g.picks), custom: cleanCustom(g.custom),
+      amount: Number.isInteger(g.amount) ? g.amount : null,
+      driver: !!g.driver, avoid: g.avoid || '', bring: g.bring || '', notes: g.notes || '',
+    };
+  }
+  function loadGuest(g, msg) {
+    S.draft = draftFrom(g);
+    setEditKey(g.key);
+    S.adopted = true; S.dirty = false;
+    fillForm();
+    $('#name-match').hidden = true;
+    paintEditBar();
+    setStatus('#save-status', msg, '');
+  }
+  function paintEditBar() {
+    const g = mine();
+    $('#remove').hidden = !g;
+    $('#edit-bar').hidden = !g;
+    if (g) $('#edit-text').textContent = `Editing the answer saved as “${g.name || 'Someone'}”.`;
+  }
+  function draftIsEmpty() {
+    const d = S.draft;
+    return !Object.keys(d.picks).length && !d.custom.length && d.amount == null && !d.driver && !d.avoid && !d.bring && !d.notes;
+  }
+  let nameTimer = null;
+  function checkName() {
+    const n = norm(S.draft.name);
+    const g = n ? S.guests.find(x => norm(x.name) === n && x.key !== S.editKey) : null;
+    if (!g) { $('#name-match').hidden = true; return; }
+    if (draftIsEmpty()) { loadGuest(g, `Found the answers saved as “${g.name}”. Change anything and press Save.`); return; }
+    $('#name-match-text').textContent = `There is already an answer for “${g.name}”. Load it to edit it, or press Save to replace it with what you picked here.`;
+    $('#name-match-load').onclick = () => loadGuest(g, `Loaded the answers saved as “${g.name}”. Change anything and press Save.`);
+    $('#name-match').hidden = false;
+  }
+  function startNew() {
+    setEditKey('g' + hex(8));
+    S.draft = blankDraft(); S.adopted = true; S.dirty = false;
+    fillForm();
+    $('#name-match').hidden = true;
+    paintEditBar();
+    setStatus('#save-status', 'New answer. Fill it in and press Save.', '');
+    $('#f-name').focus();
+  }
   function cleanCustom(list) {
     return (Array.isArray(list) ? list : [])
       .filter(c => c && typeof c.name === 'string' && c.name.trim() && (c.v === 1 || c.v === 2))
@@ -692,16 +755,12 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   function adoptOwn() {
     const g = mine();
     if (g && !S.dirty && !S.adopted) {
-      S.draft = {
-        name: g.name || '', picks: cleanPicks(g.picks), custom: cleanCustom(g.custom),
-        amount: Number.isInteger(g.amount) ? g.amount : null,
-        driver: !!g.driver, avoid: g.avoid || '', bring: g.bring || '', notes: g.notes || '',
-      };
+      S.draft = draftFrom(g);
       S.adopted = true;
       fillForm();
       setStatus('#save-status', 'Your saved answers are loaded. Change anything and save again.', '');
     }
-    $('#remove').hidden = !g;
+    paintEditBar();
   }
 
   async function save() {
@@ -724,14 +783,15 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
       notes: (S.draft.notes || '').slice(0, 500),
     };
     try {
-      await apiPost({ action: 'save', key: S.id.key, token: S.id.token, guest });
+      const res = await apiPost({ action: 'save', key: S.editKey, token: S.id.token, guest });
+      if (res && /^g[0-9a-f]{16}$/.test(String(res.key))) setEditKey(res.key);
       S.dirty = false; S.adopted = true;
+      $('#name-match').hidden = true;
       setStatus('#save-status', 'Saved! Everyone can see your drinks in Crowd.', 'ok');
       await load();
     } catch (e) {
       const code = e && e.code;
       setStatus('#save-status', code === 'full' ? 'The list is full and cannot take more answers. Tell the host.'
-        : code === 'not_yours' ? 'This browser cannot change that answer. Reload the page and try again.'
         : 'Could not save right now. Check your connection and press Save again.', 'err');
     } finally {
       btn.disabled = false; S.saving = false;
@@ -749,9 +809,10 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
     clearTimeout(removeArmed); removeArmed = null;
     b.classList.remove('armed'); b.textContent = 'Remove my answers';
     try {
-      await apiPost({ action: 'delete', key: S.id.key, token: S.id.token });
-      S.draft = blankDraft(); S.dirty = false; S.adopted = false;
-      fillForm(); b.hidden = true;
+      await apiPost({ action: 'delete', key: S.editKey, token: S.id.token });
+      setEditKey('g' + hex(8));
+      S.draft = blankDraft(); S.dirty = false; S.adopted = true;
+      fillForm(); paintEditBar();
       setStatus('#save-status', 'Your answers are removed.', 'ok');
       await load();
     } catch (e) {
@@ -839,7 +900,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
     body.append(box, el('div', { class: 'sec-title', text: 'Recent answers' }));
 
     const grid = el('div', { class: 'posts' });
-    [...S.guests].sort((a, b) => (a.key === S.id.key ? -1 : b.key === S.id.key ? 1 : String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))).forEach(g => {
+    [...S.guests].sort((a, b) => (a.key === S.editKey ? -1 : b.key === S.editKey ? 1 : String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))).forEach(g => {
       const picks = Object.entries(cleanPicks(g.picks));
       const cust = cleanCustom(g.custom);
       const favs = [...picks.filter(([, v]) => v === 2).map(([k]) => [LABEL[k], false]), ...cust.filter(c => c.v === 2).map(c => [c.name, true])];
@@ -849,7 +910,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
         el('div', { class: 'post-top' },
           el('div', { class: 'avatar', style: `background:${colorFor(g.key)}`, 'aria-hidden': 'true', text: initials(g.name) }),
           el('div', { class: 'who' }, el('b', { text: g.name || 'Someone' }), el('span', { text: amount })),
-          g.key === S.id.key ? el('span', { class: 'pill me', text: 'YOU' }) : null,
+          g.key === S.editKey ? el('span', { class: 'pill me', text: 'YOU' }) : null,
           g.driver ? el('span', { class: 'pill drive', text: 'DRIVING' }) : null),
         (favs.length || yes.length) ? el('div', { class: 'mini' },
           favs.map(([f, c]) => el('span', { class: 'fav' + (c ? ' cu' : ''), text: f })),
@@ -857,6 +918,11 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
         g.avoid ? el('p', { class: 'line no' }, el('em', { text: 'No:' }), g.avoid) : null,
         g.bring ? el('p', { class: 'line' }, el('em', { text: 'Brings:' }), g.bring) : null,
         g.notes ? el('p', { class: 'line' }, el('em', { text: 'Notes:' }), g.notes) : null,
+        el('div', { class: 'actions' }, el('button', {
+          class: 'btn', type: 'button', text: 'Edit',
+          'aria-label': `Edit the answer of ${g.name || 'Someone'}`,
+          onclick: () => { loadGuest(g, `Editing the answer saved as \u201c${g.name || 'Someone'}\u201d. Change anything and press Save.`); go('me'); },
+        })),
       ));
     });
     body.append(grid);
@@ -1142,6 +1208,8 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
 
   // ---------- boot ----------
   S.id = identity();
+  try { S.editKey = localStorage.getItem('nye-edit'); } catch (e) {}
+  if (!/^g[0-9a-f]{16}$/.test(S.editKey || '')) S.editKey = S.id.key;
   buildForm(); fillForm(); route(); renderAll();
   if (!SCRIPT_URL) { $('#setup-note').hidden = false; return; }
   load();
