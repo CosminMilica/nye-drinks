@@ -223,6 +223,24 @@ tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
 .mini-win { max-width: none; margin: 0; box-shadow: var(--out), 4px 4px 0 var(--panel-deep); }
 .video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; box-shadow: var(--in); padding: 2px; }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.wordmark-btn { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--pixel); }
+.wordmark-btn:hover .bang { color: var(--pink); }
+.head-fx { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; pointer-events: none; perspective: 900px; }
+.head-spin { animation: head-spin 3.6s steps(54) forwards; transform-style: preserve-3d; }
+.head-spin img { display: block; width: min(52vw, 260px); height: auto; image-rendering: pixelated; filter: drop-shadow(6px 6px 0 var(--pink)) drop-shadow(-4px -4px 0 var(--yellow)); }
+.head-text { font-family: var(--pixel); font-weight: 700; font-size: clamp(30px, 7vw, 58px); color: var(--yellow); text-shadow: 4px 4px 0 var(--pink), 7px 7px 0 var(--panel-deep); animation: head-blink 0.5s steps(2) infinite, head-out 3.6s steps(54) forwards; }
+@keyframes head-spin {
+  0% { transform: scale(0.1) rotateY(0deg); }
+  15% { transform: scale(1) rotateY(360deg); }
+  85% { transform: scale(1) rotateY(1800deg); opacity: 1; }
+  100% { transform: scale(0.1) rotateY(2160deg); opacity: 0; }
+}
+@keyframes head-blink { 50% { color: var(--white); } }
+@keyframes head-out { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .head-spin { animation: head-out 2.4s steps(10) forwards; }
+  .head-text { animation: head-out 2.4s steps(10) forwards; }
+}
 .splash { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background-color: rgba(10, 14, 46, 0.88); background-image: var(--fireworks); background-size: 220px 180px; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
 .splash-win { width: 100%; max-width: 440px; margin: 0; }
 .splash-body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 16px 24px; text-align: center; }
@@ -268,6 +286,10 @@ select.input { appearance: auto; }
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="head-fx" id="head-fx" hidden aria-hidden="true">
+  <div class="head-spin"><img src="head.png" alt="" width="208" height="272"></div>
+  <div class="head-text">HAPPY 2027!</div>
+</div>
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
   <div class="win splash-win">
     <div class="titlebar">
@@ -300,7 +322,7 @@ select.input { appearance: auto; }
 
   <div class="page">
     <header class="banner">
-      <div class="wordmark">toast<span class="bang">!</span></div>
+      <button class="wordmark wordmark-btn" type="button" id="toast-btn" title="Click me!">toast<span class="bang">!</span></button>
       <div class="tagline">The official NYE 2026 &rarr; 2027 drink survey</div>
       <div class="marquee" aria-hidden="true"><span>*** Party starts 31.12 at 20:00 *** Pick your drinks before the host goes shopping *** Midnight toast for everyone *** Drivers get the good alcohol-free bubbly *** Bring ice! ***</span></div>
     </header>
@@ -491,6 +513,14 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   };
   const ask = () => { wantSound = true; apply(); };
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, ask, true));
+  const fx = document.getElementById('head-fx');
+  const spin = fx.querySelector('.head-spin');
+  document.getElementById('toast-btn').addEventListener('click', () => {
+    fx.hidden = true;
+    void fx.offsetWidth;
+    fx.hidden = false;
+  });
+  spin.addEventListener('animationend', () => { fx.hidden = true; });
   const splash = document.getElementById('splash');
   const enter = document.getElementById('enter');
   enter.addEventListener('click', () => { ask(); splash.hidden = true; });
