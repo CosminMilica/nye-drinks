@@ -15,8 +15,8 @@ body { margin: 0; }
 img { max-width: 100%; }
 /* Layout: a 1997 homepage inside a Win95 browser window on a pixel-cloud sky. Main column + right sidebar of counters; stacks to one column on phones. Single deliberate light look. */
 :root {
-  --sky: #3d9be9;
-  --sky-deep: #2a7fd0;
+  --sky: #0a0e2e;
+  --sky-deep: #121a4f;
   --win: #c0c0c0;
   --win-dark: #808080;
   --win-light: #dfdfdf;
@@ -37,14 +37,14 @@ img { max-width: 100%; }
   --body: Verdana, Tahoma, Geneva, 'DejaVu Sans', sans-serif;
   --out: inset -1px -1px var(--black), inset 1px 1px var(--white), inset -2px -2px var(--win-dark), inset 2px 2px var(--win-light);
   --in: inset -1px -1px var(--white), inset 1px 1px var(--win-dark), inset -2px -2px var(--win-light), inset 2px 2px var(--black);
-  --clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='18' y='6' width='24' height='6'/%3E%3Crect x='12' y='12' width='48' height='6'/%3E%3Crect x='6' y='18' width='66' height='6'/%3E%3Crect x='0' y='24' width='78' height='6'/%3E%3C/g%3E%3Crect x='6' y='30' width='66' height='6' fill='%23d6ebff'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='114' y='66' width='18' height='6'/%3E%3Crect x='108' y='72' width='36' height='6'/%3E%3Crect x='102' y='78' width='54' height='6'/%3E%3C/g%3E%3Crect x='108' y='84' width='42' height='6' fill='%23d6ebff'/%3E%3C/svg%3E");
+  --fireworks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180' shape-rendering='crispEdges'%3E%3Crect x='44' y='42' width='4' height='4' fill='%23ffff33'/%3E%3Crect x='55' y='44' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='62' y='44' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='68' y='44' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='52' y='50' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='57' y='55' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='62' y='60' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='46' y='53' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='46' y='60' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='46' y='66' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='40' y='50' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='35' y='55' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='30' y='60' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='37' y='44' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='30' y='44' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='24' y='44' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='40' y='38' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='35' y='33' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='30' y='28' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='46' y='35' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='46' y='28' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='46' y='22' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='52' y='38' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='57' y='33' width='3' height='3' fill='%23ffff33' opacity='1'/%3E%3Crect x='62' y='28' width='2' height='2' fill='%23ffff33' opacity='0.6'/%3E%3Crect x='158' y='38' width='4' height='4' fill='%23ff2fa0'/%3E%3Crect x='169' y='40' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='176' y='40' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='182' y='40' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='166' y='46' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='171' y='51' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='176' y='56' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='160' y='49' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='160' y='56' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='160' y='62' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='154' y='46' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='149' y='51' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='144' y='56' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='151' y='40' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='144' y='40' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='138' y='40' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='154' y='34' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='149' y='29' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='144' y='24' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='160' y='31' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='160' y='24' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='160' y='18' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='166' y='34' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='171' y='29' width='3' height='3' fill='%23ff2fa0' opacity='1'/%3E%3Crect x='176' y='24' width='2' height='2' fill='%23ff2fa0' opacity='0.6'/%3E%3Crect x='108' y='116' width='4' height='4' fill='%2333e1ff'/%3E%3Crect x='119' y='118' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='126' y='118' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='132' y='118' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='118' y='122' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='124' y='126' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='129' y='129' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='114' y='126' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='118' y='132' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='121' y='137' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='110' y='127' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='110' y='134' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='110' y='140' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='106' y='126' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='102' y='132' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='99' y='137' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='102' y='122' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='96' y='126' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='91' y='129' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='101' y='118' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='94' y='118' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='88' y='118' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='102' y='114' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='96' y='110' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='91' y='107' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='106' y='110' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='102' y='104' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='99' y='99' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='110' y='109' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='110' y='102' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='110' y='96' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='114' y='110' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='118' y='104' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='121' y='99' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='118' y='114' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='124' y='110' width='3' height='3' fill='%2333e1ff' opacity='1'/%3E%3Crect x='129' y='107' width='2' height='2' fill='%2333e1ff' opacity='0.6'/%3E%3Crect x='26' y='144' width='4' height='4' fill='%237cff4f'/%3E%3Crect x='37' y='146' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='44' y='146' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='50' y='146' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='34' y='152' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='39' y='157' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='44' y='162' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='28' y='155' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='28' y='162' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='28' y='168' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='22' y='152' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='17' y='157' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='12' y='162' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='19' y='146' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='12' y='146' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='6' y='146' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='22' y='140' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='17' y='135' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='12' y='130' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='28' y='137' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='28' y='130' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='28' y='124' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='34' y='140' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='39' y='135' width='3' height='3' fill='%237cff4f' opacity='1'/%3E%3Crect x='44' y='130' width='2' height='2' fill='%237cff4f' opacity='0.6'/%3E%3Crect x='194' y='138' width='4' height='4' fill='%23ff8a2a'/%3E%3Crect x='205' y='140' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='212' y='140' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='218' y='140' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='202' y='146' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='207' y='151' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='212' y='156' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='196' y='149' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='196' y='156' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='196' y='162' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='190' y='146' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='185' y='151' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='180' y='156' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='187' y='140' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='180' y='140' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='174' y='140' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='190' y='134' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='185' y='129' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='180' y='124' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='196' y='131' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='196' y='124' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='196' y='118' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='202' y='134' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='207' y='129' width='3' height='3' fill='%23ff8a2a' opacity='1'/%3E%3Crect x='212' y='124' width='2' height='2' fill='%23ff8a2a' opacity='0.6'/%3E%3Crect x='82' y='38' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='101' y='166' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='12' y='18' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='210' y='137' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='24' y='93' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='149' y='14' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='129' y='54' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='9' y='22' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='111' y='107' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='17' y='61' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='23' y='141' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='108' y='15' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='211' y='144' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3Crect x='31' y='57' width='2' height='2' fill='%23ffffff' opacity='0.7'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
 body {
-  background-color: var(--sky); background-image: var(--clouds); background-size: 180px 120px;
+  background-color: var(--sky); background-image: var(--fireworks); background-size: 220px 180px;
   color: var(--black); font-family: var(--body); font-size: 14px; line-height: 1.45;
   padding-block: 20px 28px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -67,7 +67,7 @@ h1, h2 { text-wrap: balance; }
 .addr { display: flex; align-items: center; gap: 6px; padding: 3px 6px 5px; font-size: 13px; }
 .addr .field { flex: 1; min-width: 0; background: var(--white); box-shadow: var(--in); padding: 3px 8px; font-family: 'Courier New', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .addr .go { flex: none; }
-.page { box-shadow: var(--in); padding: 14px; background-color: var(--sky-deep); background-image: var(--clouds); background-size: 180px 120px; display: flex; flex-direction: column; gap: 14px; }
+.page { box-shadow: var(--in); padding: 14px; background-color: var(--sky-deep); background-image: var(--fireworks); background-size: 220px 180px; display: flex; flex-direction: column; gap: 14px; }
 .statusbar { display: flex; gap: 3px; padding-top: 3px; font-size: 12px; }
 .statusbar span { box-shadow: var(--in); padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .statusbar span:first-child { flex: 1; min-width: 0; }
@@ -217,11 +217,48 @@ tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
 .badge88.a { background: linear-gradient(var(--black), #333); color: var(--yellow); }
 .badge88.b { background: var(--white); color: var(--title-a); }
 .badge88.c { background: var(--pink); color: var(--white); }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: 0; }
+.win { position: relative; z-index: 1; }
+.mini-win { max-width: none; margin: 0; box-shadow: var(--out), 4px 4px 0 var(--panel-deep); }
+.video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; box-shadow: var(--in); padding: 2px; }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mini-win .sub { padding: 4px 4px 2px; }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.meter { height: 20px; background: var(--white); box-shadow: var(--in); padding: 3px; }
+.meter span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--title-a) 0 8px, transparent 8px 10px); }
+.cat-head { background: var(--yellow); font-family: var(--pixel); font-size: 15px; padding: 3px 8px; border: 1px solid var(--black); margin-top: 6px; }
+.items { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.item-row { display: grid; grid-template-columns: auto minmax(0, 1fr) 9rem 10rem auto; grid-template-areas: "cb it q w x"; gap: 6px; align-items: center; background: var(--white); box-shadow: var(--in); padding: 5px 6px; }
+.item-row .cb { grid-area: cb; width: 20px; height: 20px; margin: 0; accent-color: var(--title-a); }
+.item-row .it { grid-area: it; font-weight: bold; }
+.item-row .q { grid-area: q; }
+.item-row .w { grid-area: w; }
+.item-row .x { grid-area: x; min-width: 34px; padding: 0 8px; }
+.item-row .input { min-height: 32px; padding: 4px 6px; box-shadow: none; border: 1px solid transparent; background: transparent; }
+.item-row .input:hover { border-color: var(--win-dark); }
+.item-row .input:focus { background: var(--white); box-shadow: var(--in); outline: none; }
+.item-row.done .it, .item-row.done .q { text-decoration: line-through; color: var(--muted); }
+.btn.x.armed { background: var(--yellow); color: var(--red); }
+@media (max-width: 640px) {
+  .item-row { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "cb it it x" "cb q w w"; }
+}
+.add-form { display: flex; flex-direction: column; gap: 10px; border-top: 2px groove var(--win-light); padding-top: 12px; }
+.add-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 700px) { .add-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+select.input { appearance: auto; }
+.sug { display: flex; flex-direction: column; gap: 4px; }
+.sug-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; background: var(--white); box-shadow: var(--in); padding: 6px 8px; }
+.sug-name { min-width: 0; }
+.sug-row .why { display: block; font-size: 12px; color: var(--muted); }
+.sug-row .q { font-weight: bold; white-space: nowrap; font-size: 13px; }
+@media (max-width: 520px) { .sug-row { grid-template-columns: minmax(0, 1fr) auto; } .sug-row .q { grid-column: 1; grid-row: 2; } .sug-row .btn { grid-row: 1 / span 2; grid-column: 2; } }
 .size-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .size-row .field { width: 12rem; }
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="win">
   <div class="titlebar">
     <span class="tt">
@@ -260,6 +297,17 @@ tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
             <span class="eyebrow">31 December, from 20:00</span>
             <h1 id="me-title">What are you drinking on New Year's Eve?</h1>
             <p class="lede">Pick what you'd drink and mark your favorites. Not on the list? Add your own. Everyone's answers add up to one shopping list, so nobody toasts with warm beer at midnight.</p>
+          </div>
+
+          <div class="win mini-win">
+            <div class="titlebar">
+              <span class="tt">party_mix.mpg - Media Player</span>
+              <span class="tb-btns" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+            </div>
+            <div class="video">
+              <iframe src="https://www.youtube.com/embed/AN_R4pR1hck?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=AN_R4pR1hck&amp;playsinline=1&amp;rel=0" title="Party video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <p class="sub">Starts muted, because browsers block sound until you click. Click the speaker in the video to turn it up.</p>
           </div>
 
           <form class="box" id="form" autocomplete="off">
@@ -323,19 +371,37 @@ tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
 
         <section class="main" id="view-list" aria-labelledby="list-title" hidden>
           <div class="panel">
-            <span class="eyebrow">Calculated from the answers</span>
+            <span class="eyebrow">One shared list for everyone</span>
             <h1 id="list-title">Shopping list</h1>
-            <p class="lede">About 5 glasses per bottle of wine or bubbly, 17 drinks per bottle of spirits, and a party from 20:00 to 03:00. Guests who did not answer are counted like the average guest.</p>
+            <p class="lede">Anyone can add items, change quantities, say who buys what and tick things off. A change saves when you leave the field or press Enter.</p>
           </div>
           <div class="box">
+            <div class="progress-head"><h2>To buy</h2><span class="sub" id="list-progress"></span></div>
+            <div class="meter" id="list-meter" aria-hidden="true"><span></span></div>
+            <span class="status" id="list-status"></span>
+            <div id="list-rows"></div>
+            <form class="add-form" id="add-form" autocomplete="off">
+              <h2>Add an item</h2>
+              <div class="add-grid">
+                <label class="field" for="a-item">Item <input class="input" id="a-item" maxlength="60" placeholder="Prosecco"></label>
+                <label class="field" for="a-qty">Quantity <input class="input" id="a-qty" maxlength="30" placeholder="6 bottles"></label>
+                <label class="field" for="a-cat">Category <select class="input" id="a-cat"></select></label>
+                <label class="field" for="a-who">Who buys it <input class="input" id="a-who" maxlength="40" placeholder="Name"></label>
+              </div>
+              <div class="row"><button class="btn yellow" type="submit">Add to list</button></div>
+            </form>
+          </div>
+          <div class="box">
+            <h2>Suggestions from the votes</h2>
+            <p class="sub">What the guests asked for that is not on the list yet. The quantities are a starting point: add them, then edit them in the list.</p>
             <div class="size-row">
               <label class="field" for="h-guests">Guests expected in total
                 <input class="input" id="h-guests" type="number" min="1" max="300" inputmode="numeric">
               </label>
               <span class="sub" id="size-note"></span>
             </div>
+            <div id="sug-body"></div>
           </div>
-          <div class="main" id="list-body"></div>
         </section>
       </div>
 
@@ -420,7 +486,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   const blankDraft = () => ({ name: '', picks: {}, custom: [], amount: null, driver: false, avoid: '', bring: '', notes: '' });
 
   const S = {
-    id: null, guests: [], loaded: false, loadError: false, saving: false,
+    id: null, guests: [], list: [], loaded: false, loadError: false, saving: false, busy: 0, listPending: false,
     draft: blankDraft(), dirty: false, adopted: false,
   };
 
@@ -439,7 +505,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
     const r = await fetch(SCRIPT_URL + (SCRIPT_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
     const j = await r.json();
     if (!j.ok) throw { code: j.error || 'error' };
-    return Array.isArray(j.guests) ? j.guests : [];
+    return j;
   }
   async function apiPost(body) {
     const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body) });
@@ -450,12 +516,15 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   async function load() {
     if (!SCRIPT_URL) return;
     try {
-      S.guests = (await apiGet()).filter(g => g && typeof g.key === 'string');
+      const j = await apiGet();
+      if (S.busy) return;
+      S.guests = (Array.isArray(j.guests) ? j.guests : []).filter(g => g && typeof g.key === 'string');
+      S.list = (Array.isArray(j.list) ? j.list : []).filter(i => i && typeof i.id === 'string' && typeof i.item === 'string');
       S.loaded = true; S.loadError = false;
     } catch (e) {
       S.loadError = true;
     }
-    renderAll();
+    if (!S.busy) renderAll();
   }
 
   // ---------- routing ----------
@@ -765,111 +834,225 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   }
 
   // ---------- shopping list ----------
-  const ING = {
-    champagne: ['Bubbly', 'Champagne', 750, 'bottles 0.75 l'],
-    prosecco: ['Bubbly', 'Prosecco', 750, 'bottles 0.75 l'],
-    cava: ['Bubbly', 'Cava / Crémant', 750, 'bottles 0.75 l'],
-    spumant: ['Bubbly', 'Local sparkling wine', 750, 'bottles 0.75 l'],
-    red: ['Wine', 'Red wine', 750, 'bottles 0.75 l'],
-    white: ['Wine', 'White wine', 750, 'bottles 0.75 l'],
-    rose: ['Wine', 'Rosé', 750, 'bottles 0.75 l'],
-    lager: ['Beer & cider', 'Lager', 500, 'cans 0.5 l'],
-    craft: ['Beer & cider', 'Craft / IPA', 500, 'cans 0.5 l'],
-    dark: ['Beer & cider', 'Dark beer', 500, 'cans 0.5 l'],
-    cider: ['Beer & cider', 'Cider', 500, 'cans 0.5 l'],
-    whisky: ['Spirits', 'Whisky', 700, 'bottles 0.7 l'],
-    vodka: ['Spirits', 'Vodka', 700, 'bottles 0.7 l'],
-    gin: ['Spirits', 'Gin', 700, 'bottles 0.7 l'],
-    rum: ['Spirits', 'Rum', 700, 'bottles 0.7 l'],
-    tequila: ['Spirits', 'Tequila', 700, 'bottles 0.7 l'],
-    plum: ['Spirits', 'Plum brandy', 700, 'bottles 0.7 l'],
-    liqueur: ['Spirits', 'Liqueur', 700, 'bottles 0.7 l'],
-    aperol: ['Spirits', 'Aperol', 700, 'bottles 0.7 l'],
-    campari: ['Spirits', 'Campari', 700, 'bottles 0.7 l'],
-    vermouth: ['Spirits', 'Red vermouth', 750, 'bottles 0.75 l'],
-    coffeeliq: ['Spirits', 'Coffee liqueur', 700, 'bottles 0.7 l'],
-    zerobubbly: ['Mixers & zero proof', 'Alcohol-free bubbly', 750, 'bottles 0.75 l'],
-    tonic: ['Mixers & zero proof', 'Tonic water', 1000, 'bottles 1 l'],
-    cola: ['Mixers & zero proof', 'Cola', 2000, 'bottles 2 l'],
-    juice: ['Mixers & zero proof', 'Juice', 1000, 'cartons 1 l'],
-    sparkling: ['Mixers & zero proof', 'Sparkling water', 1500, 'bottles 1.5 l'],
-    lime: ['Extras', 'Limes', 1, 'pieces'],
-    mint: ['Extras', 'Fresh mint', 8, 'bunches'],
-    coffee: ['Extras', 'Coffee / espresso', 1, 'cups'],
-    spices: ['Extras', 'Mulled wine spices', 4, 'packs'],
-  };
-  const RECIPE = {
-    champagne: { champagne: 150 }, prosecco: { prosecco: 150 }, cava: { cava: 150 }, spumant: { spumant: 150 },
-    red: { red: 150 }, white: { white: 150 }, rose: { rose: 150 }, mulled: { red: 150, spices: 1 / 5 },
-    lager: { lager: 500 }, craft: { craft: 500 }, dark: { dark: 500 }, cider: { cider: 500 },
-    whisky: { whisky: 40 }, vodka: { vodka: 40, juice: 100 }, gin: { gin: 40, tonic: 120 }, rum: { rum: 40, cola: 120 },
-    tequila: { tequila: 40, lime: 0.25 }, plum: { plum: 40 }, liqueur: { liqueur: 40 },
-    spritz: { aperol: 60, prosecco: 90, sparkling: 30 }, gt: { gin: 50, tonic: 150, lime: 0.25 },
-    mojito: { rum: 50, sparkling: 100, lime: 0.5, mint: 1 }, cubalibre: { rum: 50, cola: 150, lime: 0.25 },
-    espresso: { vodka: 50, coffeeliq: 25, coffee: 1 }, negroni: { gin: 30, campari: 30, vermouth: 30 },
-    zerobubbly: { zerobubbly: 150 }, mocktail: { juice: 150, sparkling: 100, lime: 0.25 },
-    soda: { cola: 330 }, juice: { juice: 250 }, water: { sparkling: 330 }, coffee: { coffee: 1 },
+  const LIST_CATS = ['Bubbly', 'Wine', 'Beer & cider', 'Spirits', 'Zero proof & mixers', 'Food & extras', 'Other'];
+  const ZM = 'Zero proof & mixers', FE = 'Food & extras', B75 = 'bottles 0.75 l', B70 = 'bottles 0.7 l', CAN = 'cans 0.5 l';
+  const SUG = {
+    champagne: [['Champagne', 5, B75, 'Bubbly']],
+    prosecco: [['Prosecco', 5, B75, 'Bubbly']],
+    cava: [['Cava / Crémant', 5, B75, 'Bubbly']],
+    spumant: [['Local sparkling wine', 5, B75, 'Bubbly']],
+    red: [['Red wine', 5, B75, 'Wine']],
+    white: [['White wine', 5, B75, 'Wine']],
+    rose: [['Rosé', 5, B75, 'Wine']],
+    mulled: [['Red wine', 5, B75, 'Wine'], ['Mulled wine spices', 20, 'packs', FE], ['Oranges', 10, 'pieces', FE]],
+    lager: [['Lager', 1, CAN, 'Beer & cider']],
+    craft: [['Craft / IPA', 1, CAN, 'Beer & cider']],
+    dark: [['Dark beer', 1, CAN, 'Beer & cider']],
+    cider: [['Cider', 1, CAN, 'Beer & cider']],
+    whisky: [['Whisky', 17, B70, 'Spirits']],
+    vodka: [['Vodka', 17, B70, 'Spirits'], ['Juice', 8, 'cartons 1 l', ZM]],
+    gin: [['Gin', 17, B70, 'Spirits'], ['Tonic water', 7, 'bottles 1 l', ZM]],
+    rum: [['Rum', 17, B70, 'Spirits'], ['Cola / soda', 15, 'bottles 2 l', ZM]],
+    tequila: [['Tequila', 17, B70, 'Spirits'], ['Limes', 4, 'pieces', FE]],
+    plum: [['Plum brandy', 17, B70, 'Spirits']],
+    liqueur: [['Liqueur', 17, B70, 'Spirits']],
+    spritz: [['Aperol', 11, B70, 'Spirits'], ['Prosecco', 8, B75, 'Bubbly'], ['Sparkling water', 30, 'bottles 1.5 l', ZM], ['Oranges', 6, 'pieces', FE]],
+    gt: [['Gin', 14, B70, 'Spirits'], ['Tonic water', 6, 'bottles 1 l', ZM], ['Limes', 4, 'pieces', FE]],
+    mojito: [['White rum', 14, B70, 'Spirits'], ['Sparkling water', 15, 'bottles 1.5 l', ZM], ['Limes', 2, 'pieces', FE], ['Fresh mint', 8, 'bunches', FE], ['Brown sugar', 40, 'packs 500 g', FE]],
+    cubalibre: [['Rum', 14, B70, 'Spirits'], ['Cola / soda', 13, 'bottles 2 l', ZM], ['Limes', 4, 'pieces', FE]],
+    espresso: [['Vodka', 14, B70, 'Spirits'], ['Coffee liqueur', 28, B70, 'Spirits'], ['Ground coffee', 30, 'packs 250 g', FE]],
+    negroni: [['Gin', 23, B70, 'Spirits'], ['Campari', 23, B70, 'Spirits'], ['Red vermouth', 25, B75, 'Spirits'], ['Oranges', 8, 'pieces', FE]],
+    zerobubbly: [['Alcohol-free bubbly', 5, B75, ZM]],
+    mocktail: [['Juice', 6, 'cartons 1 l', ZM], ['Sparkling water', 15, 'bottles 1.5 l', ZM], ['Limes', 4, 'pieces', FE]],
+    soda: [['Cola / soda', 6, 'bottles 2 l', ZM]],
+    juice: [['Juice', 4, 'cartons 1 l', ZM]],
+    water: [['Sparkling water', 4, 'bottles 1.5 l', ZM]],
+    coffee: [['Ground coffee', 30, 'packs 250 g', FE]],
   };
   const DRINKS_BY_PACE = [0, 2, 5, 8];
   const BUBBLY = ['prosecco', 'champagne', 'cava', 'spumant'];
+  const unitFor = (n, unit) => n === 1 ? unit.replace(/^bunches/, 'bunch').replace(/^(\w+?)s\b/, '$1') : unit;
+  const newId = () => 'i' + hex(6);
+  const drinksText = x => { const n = Math.max(1, Math.round(x)); return `≈ ${n} drink${n === 1 ? '' : 's'}`; };
 
-  function planList(expected) {
+  function expectedGuests() {
+    return Math.max(1, Math.min(300, parseInt($('#h-guests').value, 10) || S.guests.length || 1));
+  }
+
+  function suggest(expected) {
     const answered = S.guests.length;
-    const need = {};
-    const custom = {};
-    const add = (id, amount) => { need[id] = (need[id] || 0) + amount; };
-    const serve = (id, servings) => Object.entries(RECIPE[id]).forEach(([ing, amt]) => add(ing, amt * servings));
-    let unpicked = 0;
-
+    if (!answered) return [];
+    const factor = Math.max(1, expected / answered);
+    const acc = {};
+    const customs = {};
+    const put = (spec, servings, use) => spec.forEach(([item, per, unit, cat], i) => {
+      const k = norm(item);
+      const a = acc[k] || (acc[k] = { item, unit, cat, units: 0, drinks: 0, uses: new Set(), note: '' });
+      a.units += servings * factor / per;
+      if (i === 0) a.drinks += servings * factor;
+      a.uses.add(use);
+    });
     S.guests.forEach(g => {
       const picks = cleanPicks(g.picks);
       const cust = cleanCustom(g.custom);
       const dry = g.driver || g.amount === 0;
       const alcohol = dry ? 0 : DRINKS_BY_PACE[Number.isInteger(g.amount) ? g.amount : 2] - 1;
       const zero = dry ? 6 : 2;
-
       const boozy = Object.entries(picks).filter(([id]) => CAT_OF[id] !== 'zero');
       const soft = Object.entries(picks).filter(([id]) => CAT_OF[id] === 'zero');
       const pool = dry ? [] : [...boozy.map(([id, v]) => ['p', id, v]), ...cust.map(c => ['c', c.name, c.v])];
       const zpool = soft.length ? soft.map(([id, v]) => ['p', id, v]) : [['p', 'water', 1], ['p', 'soda', 1]];
       if (dry) cust.forEach(c => zpool.push(['c', c.name, c.v]));
-
       const spread = (list, total) => {
         const w = list.reduce((s, x) => s + x[2], 0);
         list.forEach(([kind, id, v]) => {
           const servings = total * v / w;
-          if (kind === 'p') serve(id, servings);
-          else { const k = norm(id); custom[k] = custom[k] || { name: id, servings: 0 }; custom[k].servings += servings; }
+          if (kind === 'p') put(SUG[id], servings, LABEL[id]);
+          else {
+            const k = norm(id);
+            customs[k] = customs[k] || { item: id, drinks: 0 };
+            customs[k].drinks += servings * factor;
+          }
         });
       };
-      if (alcohol > 0) { if (pool.length) spread(pool, alcohol); else unpicked += alcohol; }
+      if (alcohol > 0 && pool.length) spread(pool, alcohol);
       spread(zpool, zero);
-
-      if (dry) serve('zerobubbly', 1);
+      if (dry) put([['Alcohol-free bubbly', 6, B75, ZM]], 1, 'the midnight toast');
       else {
         const fav = BUBBLY.filter(b => picks[b]).sort((a, b) => picks[b] - picks[a])[0] || 'prosecco';
-        serve(fav, 1);
+        put([[SUG[fav][0][0], 6, B75, 'Bubbly']], 1, 'the midnight toast');
       }
     });
+    acc.ice = { item: 'Ice', unit: 'bags 2 kg', cat: FE, units: expected / 4, drinks: 0, uses: new Set(), note: 'about 0.5 kg per guest' };
+    acc['still water'] = { item: 'Still water', unit: 'bottles 2 l', cat: ZM, units: expected / 4, drinks: 0, uses: new Set(), note: 'about 0.5 l per guest' };
 
-    const factor = answered ? Math.max(1, expected / answered) : 1;
-    const items = [];
-    Object.entries(need).forEach(([ing, amount]) => {
-      const [cat, label, size, unit] = ING[ing];
-      const total = amount * factor;
-      const qty = Math.max(1, Math.ceil(total / size - 0.05));
-      const why = size >= 100 ? `about ${(total / 1000).toFixed(1)} l in total` : '';
-      items.push({ cat, label, qty, unit, why });
-    });
-    items.push({ cat: 'Extras', label: 'Ice', qty: Math.max(1, Math.ceil(expected * 0.5 / 2)), unit: 'bags 2 kg', why: 'about 0.5 kg per guest' });
-    items.push({ cat: 'Extras', label: 'Still water', qty: Math.max(1, Math.ceil(expected * 0.5 / 2)), unit: 'bottles 2 l', why: 'about 0.5 l per guest' });
-    const customs = Object.values(custom).map(c => ({ name: c.name, servings: Math.max(1, Math.round(c.servings * factor)) }))
-      .sort((a, b) => b.servings - a.servings);
-    return { items, customs, unpicked: Math.round(unpicked * factor), factor };
+    const items = Object.values(acc).map(a => {
+      const n = Math.max(1, Math.ceil(a.units - 0.05));
+      const uses = [...a.uses].filter(u => norm(u) !== norm(a.item));
+      const why = a.note || [a.drinks > 0 ? drinksText(a.drinks) : null, uses.length ? 'for ' + uses.join(', ') : null].filter(Boolean).join(' · ');
+      return { item: a.item, qty: `${n} ${unitFor(n, a.unit)}`, cat: a.cat, why };
+    }).sort((x, y) => LIST_CATS.indexOf(x.cat) - LIST_CATS.indexOf(y.cat) || x.item.localeCompare(y.item));
+    const own = Object.values(customs).map(c => ({ item: c.item, qty: '', cat: 'Other', why: `${drinksText(c.drinks)} · a guest's own drink, check what it needs` }));
+    return [...items, ...own];
   }
 
-  function renderList() {
-    const body = $('#list-body'); body.replaceChildren();
+  async function sync(fn, okMsg) {
+    S.busy++;
+    setStatus('#list-status', 'Saving...', '');
+    try {
+      await fn();
+      setStatus('#list-status', okMsg || 'Saved.', 'ok');
+    } catch (e) {
+      setStatus('#list-status', e && e.code === 'full' ? 'The list is full (200 items). Delete some first.' : 'Could not save that change. Check your connection and try again.', 'err');
+    } finally {
+      S.busy--;
+      if (!S.busy) await load();
+    }
+  }
+  function addItems(raws) {
+    const items = raws.map(r => ({
+      id: newId(), item: String(r.item || '').trim().slice(0, 60), qty: String(r.qty || '').slice(0, 30),
+      category: LIST_CATS.includes(r.category) ? r.category : 'Other', who: String(r.who || '').slice(0, 40), done: false, note: '',
+    })).filter(i => i.item);
+    if (!items.length) return;
+    S.list.push(...items);
+    renderList();
+    return sync(async () => {
+      for (let i = 0; i < items.length; i += 50) {
+        await apiPost({ action: 'items_add', key: S.id.key, token: S.id.token, items: items.slice(i, i + 50) });
+      }
+    }, items.length === 1 ? `Added ${items[0].item}.` : `Added ${items.length} items.`);
+  }
+  function patchItem(id, p) {
+    const cur = S.list.find(x => x.id === id);
+    if (!cur) return;
+    const next = { ...cur, ...p };
+    S.list = S.list.map(x => x.id === id ? next : x);
+    return sync(() => apiPost({ action: 'item_save', key: S.id.key, token: S.id.token, item: next }), 'Saved.');
+  }
+  function deleteItem(id) {
+    const cur = S.list.find(x => x.id === id);
+    S.list = S.list.filter(x => x.id !== id);
+    renderList();
+    return sync(() => apiPost({ action: 'item_delete', key: S.id.key, token: S.id.token, id }), cur ? `Removed ${cur.item}.` : 'Removed.');
+  }
+
+  function textField(it, key, cls, label, placeholder, max) {
+    const inp = el('input', { class: 'input ' + cls, maxlength: String(max), placeholder, 'aria-label': `${label}: ${it.item}` });
+    inp.value = it[key] || '';
+    inp.addEventListener('change', () => {
+      const v = inp.value.trim();
+      if (key === 'item' && !v) { inp.value = it.item; return; }
+      patchItem(it.id, { [key]: v });
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+    return inp;
+  }
+  function itemRow(it) {
+    const row = el('div', { class: 'item-row' + (it.done ? ' done' : '') });
+    const cb = el('input', { type: 'checkbox', class: 'cb', 'aria-label': `Bought: ${it.item}` });
+    cb.checked = it.done;
+    cb.addEventListener('change', () => { row.classList.toggle('done', cb.checked); patchItem(it.id, { done: cb.checked }); });
+    const del = el('button', { class: 'btn x', type: 'button', 'aria-label': `Delete ${it.item}`, text: '×' });
+    let armed = null;
+    del.addEventListener('click', () => {
+      if (!armed) {
+        del.classList.add('armed'); del.textContent = 'Delete?';
+        armed = setTimeout(() => { armed = null; del.classList.remove('armed'); del.textContent = '×'; }, 3000);
+        return;
+      }
+      clearTimeout(armed);
+      deleteItem(it.id);
+    });
+    row.append(cb,
+      textField(it, 'item', 'it', 'Item', 'Item', 60),
+      textField(it, 'qty', 'q', 'Quantity', 'How many?', 30),
+      textField(it, 'who', 'w', 'Who buys it', 'Who buys it?', 40),
+      del);
+    return row;
+  }
+
+  function renderRows() {
+    const box = $('#list-rows');
+    const a = document.activeElement;
+    if (a && box.contains(a) && a.tagName === 'INPUT' && a.type !== 'checkbox') { S.listPending = true; return; }
+    S.listPending = false;
+    const total = S.list.length, done = S.list.filter(i => i.done).length;
+    $('#list-progress').textContent = total ? `${done} of ${total} bought` : '';
+    $('#list-meter span').style.width = total ? `${(done / total) * 100}%` : '0';
+    box.replaceChildren();
+    if (!S.loaded) {
+      box.append(el('div', { class: 'empty' },
+        el('b', { text: !SCRIPT_URL ? 'Saving is not set up yet.' : S.loadError ? 'The list cannot be reached right now.' : 'Loading the list...' }),
+        el('span', { text: S.loadError ? 'Check your connection. The page tries again every 30 seconds.' : 'Items appear here as soon as they load.' })));
+      return;
+    }
+    if (!total) {
+      box.append(el('div', { class: 'empty' },
+        el('b', { text: 'The list is empty' }),
+        el('span', { text: 'Add items below, or start from the suggestions based on the votes.' })));
+      return;
+    }
+    LIST_CATS.forEach(c => {
+      const its = S.list.filter(i => (LIST_CATS.includes(i.category) ? i.category : 'Other') === c)
+        .sort((x, y) => (x.done - y.done) || x.item.localeCompare(y.item));
+      if (!its.length) return;
+      box.append(el('div', { class: 'cat-head', text: c }), el('div', { class: 'items' }, its.map(itemRow)));
+    });
+  }
+
+  function sugRow(s, label) {
+    return el('div', { class: 'sug-row' },
+      el('div', { class: 'sug-name' }, el('b', { text: s.item }), el('span', { class: 'why', text: s.why })),
+      el('span', { class: 'q', text: s.qty }),
+      el('button', {
+        class: 'btn', type: 'button', text: label || 'Add',
+        onclick: e => { e.currentTarget.disabled = true; addItems([{ item: s.item, qty: s.qty, category: s.cat, who: s.who || '' }]); },
+      }));
+  }
+  function renderSuggestions() {
+    const box = $('#sug-body');
+    box.replaceChildren();
     const answered = S.guests.length;
     const gIn = $('#h-guests');
     if (!gIn.dataset.touched && document.activeElement !== gIn) {
@@ -877,54 +1060,53 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
       try { saved = parseInt(localStorage.getItem('nye-expected'), 10); } catch (e) {}
       gIn.value = String(saved || Math.max(answered, 1));
     }
-    const expected = Math.max(1, Math.min(300, parseInt(gIn.value, 10) || answered || 1));
-    $('#size-note').textContent = answered ? `${answered} answered so far.` : '';
-
+    $('#size-note').textContent = answered ? `${answered} answered so far. Guests who did not answer count like the average guest.` : '';
+    if (!S.loaded) return;
     if (!answered) {
-      body.append(el('div', { class: 'empty' },
-        el('b', { text: 'Under construction' }),
-        el('span', { text: 'The list fills in as soon as the first guest saves their drinks.' })));
+      box.append(el('p', { class: 'sub', text: 'Suggestions appear once guests pick their drinks.' }));
       return;
     }
-    const plan = planList(expected);
-    const cats = ['Bubbly', 'Wine', 'Beer & cider', 'Spirits', 'Mixers & zero proof', 'Extras'];
-    const tbody = el('tbody');
-    cats.forEach(c => {
-      const rows = plan.items.filter(i => i.cat === c).sort((a, b) => a.label.localeCompare(b.label));
-      if (!rows.length) return;
-      tbody.append(el('tr', { class: 'cat-row' }, el('td', { colspan: '2', text: c })));
-      rows.forEach(i => tbody.append(el('tr', {},
-        el('td', {}, i.label, i.why ? el('span', { class: 'why', text: i.why }) : null),
-        el('td', { class: 'num', text: `${i.qty} ${i.qty === 1 ? i.unit.replace(/^bunches/, 'bunch').replace(/^(\w+?)s\b/, '$1') : i.unit}` }))));
-    });
-    const card = el('div', { class: 'box' },
-      el('p', { class: 'sub', text: `For ${expected} guests, based on ${answered} answer${answered === 1 ? '' : 's'}. Everyone gets a glass of bubbly at midnight; drivers and non-drinkers get the alcohol-free kind.` }),
-      el('div', { class: 'tablewrap' }, el('table', {},
-        el('thead', {}, el('tr', {}, el('th', { text: 'Item' }), el('th', { class: 'num', text: 'Buy' }))),
-        tbody)));
-    if (plan.customs.length) {
-      card.append(el('h2', { text: "Guests' own drinks" }),
-        el('p', { class: 'sub', text: 'Check what each one needs.' }),
-        el('ul', { class: 'tips' }, plan.customs.map(c => el('li', { text: `${c.name}: about ${c.servings} serving${c.servings === 1 ? '' : 's'}` }))));
+    const onList = new Set(S.list.map(i => norm(i.item)));
+    const sugs = suggest(expectedGuests()).filter(s => !onList.has(norm(s.item)));
+    const bring = S.guests.filter(g => g.bring && g.name)
+      .map(g => ({ item: g.bring.slice(0, 60), qty: '', cat: 'Other', who: g.name.slice(0, 40), why: `${g.name} said they'll bring it` }))
+      .filter(b => !S.list.some(i => norm(i.item) === norm(b.item) && norm(i.who) === norm(b.who)));
+    if (!sugs.length && !bring.length) {
+      box.append(el('p', { class: 'sub', text: 'Everything the guests asked for is already on the list.' }));
+      return;
     }
-    if (plan.unpicked) card.append(el('p', { class: 'sub', text: `About ${plan.unpicked} more drinks for guests who want to drink but picked nothing. Add a bit of the most popular.` }));
-    const bring = S.guests.filter(g => g.bring).map(g => [g.name || 'Someone', g.bring]);
+    if (sugs.length) {
+      box.append(
+        el('div', { class: 'row' }, el('button', {
+          class: 'btn yellow', type: 'button', text: `Add all ${sugs.length} to the list`,
+          onclick: e => { e.currentTarget.disabled = true; addItems(sugs.map(s => ({ item: s.item, qty: s.qty, category: s.cat }))); },
+        })),
+        el('div', { class: 'sug' }, sugs.map(s => sugRow(s))));
+    }
     if (bring.length) {
-      card.append(el('h2', { text: 'Already coming with guests' }),
-        el('p', { class: 'sub', text: 'Take these off the list.' }),
-        el('ul', { class: 'tips' }, bring.map(([n, b]) => el('li', {}, el('b', { text: n + ': ' }), b))));
+      box.append(el('h2', { text: 'Guests are bringing' }), el('div', { class: 'sug' }, bring.map(b => sugRow(b, `Add as ${b.who}'s`))));
     }
-    const avoid = S.guests.filter(g => g.avoid).map(g => [g.name || 'Someone', g.avoid]);
-    if (avoid.length) {
-      card.append(el('h2', { text: "Hard no's" }),
-        el('ul', { class: 'tips' }, avoid.map(([n, a]) => el('li', {}, el('b', { text: n + ': ' }), a))));
-    }
-    body.append(card);
   }
+
+  function renderList() { renderRows(); renderSuggestions(); }
+
+  $('#list-rows').addEventListener('focusout', () => setTimeout(() => {
+    if (S.listPending && !$('#list-rows').contains(document.activeElement)) renderRows();
+  }, 0));
+  const catSel = $('#a-cat');
+  LIST_CATS.forEach(c => catSel.append(el('option', { value: c, text: c })));
+  $('#add-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const item = $('#a-item').value.trim();
+    if (!item) { setStatus('#list-status', 'Write what to buy first.', 'err'); $('#a-item').focus(); return; }
+    addItems([{ item, qty: $('#a-qty').value.trim(), category: catSel.value, who: $('#a-who').value.trim() }]);
+    $('#a-item').value = ''; $('#a-qty').value = '';
+    $('#a-item').focus();
+  });
   $('#h-guests').addEventListener('input', e => {
     e.target.dataset.touched = '1';
     try { localStorage.setItem('nye-expected', e.target.value); } catch (err) {}
-    renderList();
+    renderSuggestions();
   });
 
   function renderAll() { renderCrowd(); renderList(); adoptOwn(); }
@@ -934,7 +1116,45 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   buildForm(); fillForm(); route(); renderAll();
   if (!SCRIPT_URL) { $('#setup-note').hidden = false; return; }
   load();
-  setInterval(() => { if (document.visibilityState === 'visible' && !S.saving) load(); }, 30000);
+  setInterval(() => { if (document.visibilityState === 'visible' && !S.saving && !S.busy) load(); }, 30000);
+})();
+</script>
+<script>
+(() => {
+  const c = document.getElementById('fx');
+  const ctx = c && c.getContext && c.getContext('2d');
+  if (!ctx || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { if (c) c.remove(); return; }
+  const PX = 4;
+  const COLORS = ['#ffff33', '#ff2fa0', '#33e1ff', '#7cff4f', '#ffffff', '#ff8a2a'];
+  let w = 0, h = 0, parts = [], last = 0, next = 0;
+  const size = () => { w = Math.ceil(innerWidth / PX); h = Math.ceil(innerHeight / PX); c.width = w; c.height = h; };
+  size();
+  addEventListener('resize', size);
+  const burst = () => {
+    const x = Math.random() * w, y = h * (0.08 + Math.random() * 0.5);
+    const col = COLORS[Math.floor(Math.random() * COLORS.length)];
+    const n = 16 + Math.floor(Math.random() * 12);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, sp = 0.5 + Math.random() * 0.6;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 35 + Math.random() * 25, col });
+    }
+  };
+  const frame = t => {
+    requestAnimationFrame(frame);
+    if (document.hidden || t - last < 50) return;
+    last = t;
+    if (t > next) { burst(); next = t + 500 + Math.random() * 900; }
+    ctx.clearRect(0, 0, w, h);
+    parts = parts.filter(p => p.life > 0);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.02; p.vx *= 0.98; p.life--;
+      ctx.globalAlpha = Math.min(1, p.life / 15);
+      ctx.fillStyle = p.col;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
+    }
+    ctx.globalAlpha = 1;
+  };
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
