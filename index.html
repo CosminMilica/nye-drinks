@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NYE Drink List</title>
+<meta name="description" content="Pick your New Year's Eve drinks so the host knows what to buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap">
+<style>
+[hidden] { display: none !important; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+/* Layout: a 1997 homepage inside a Win95 browser window on a pixel-cloud sky. Main column + right sidebar of counters; stacks to one column on phones. Single deliberate light look. */
+:root {
+  --sky: #3d9be9;
+  --sky-deep: #2a7fd0;
+  --win: #c0c0c0;
+  --win-dark: #808080;
+  --win-light: #dfdfdf;
+  --white: #ffffff;
+  --black: #0a0a0a;
+  --title-a: #000080;
+  --title-b: #1084d0;
+  --panel: #1f3fff;
+  --panel-deep: #000080;
+  --yellow: #ffff33;
+  --pink: #ff2fa0;
+  --pressed: #cfe0ff;
+  --muted: #444444;
+  --red: #c00000;
+  --green: #006b00;
+  --pixel: 'Pixelify Sans', 'Courier New', monospace;
+  --digit: 'VT323', 'Courier New', monospace;
+  --body: Verdana, Tahoma, Geneva, 'DejaVu Sans', sans-serif;
+  --out: inset -1px -1px var(--black), inset 1px 1px var(--white), inset -2px -2px var(--win-dark), inset 2px 2px var(--win-light);
+  --in: inset -1px -1px var(--white), inset 1px 1px var(--win-dark), inset -2px -2px var(--win-light), inset 2px 2px var(--black);
+  --clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='18' y='6' width='24' height='6'/%3E%3Crect x='12' y='12' width='48' height='6'/%3E%3Crect x='6' y='18' width='66' height='6'/%3E%3Crect x='0' y='24' width='78' height='6'/%3E%3C/g%3E%3Crect x='6' y='30' width='66' height='6' fill='%23d6ebff'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='114' y='66' width='18' height='6'/%3E%3Crect x='108' y='72' width='36' height='6'/%3E%3Crect x='102' y='78' width='54' height='6'/%3E%3C/g%3E%3Crect x='108' y='84' width='42' height='6' fill='%23d6ebff'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  background-color: var(--sky); background-image: var(--clouds); background-size: 180px 120px;
+  color: var(--black); font-family: var(--body); font-size: 14px; line-height: 1.45;
+  padding-block: 20px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 1px dotted var(--black); outline-offset: -4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+
+/* window chrome */
+.win { max-width: 1020px; margin: 0 auto; background: var(--win); box-shadow: var(--out), 6px 6px 0 rgba(0, 0, 80, 0.35); padding: 3px; }
+.titlebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 3px 3px 6px; background: linear-gradient(90deg, var(--title-a), var(--title-b)); color: var(--white); font-weight: bold; font-size: 13px; }
+.titlebar .tt { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tb-btns { display: flex; gap: 2px; flex: none; }
+.tb-btns span { width: 18px; height: 16px; display: grid; place-items: center; background: var(--win); box-shadow: var(--out); color: var(--black); font-size: 11px; line-height: 1; font-weight: bold; }
+.menubar { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 3px 8px; font-size: 13px; }
+.menubar u { text-decoration: underline; }
+.addr { display: flex; align-items: center; gap: 6px; padding: 3px 6px 5px; font-size: 13px; }
+.addr .field { flex: 1; min-width: 0; background: var(--white); box-shadow: var(--in); padding: 3px 8px; font-family: 'Courier New', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.addr .go { flex: none; }
+.page { box-shadow: var(--in); padding: 14px; background-color: var(--sky-deep); background-image: var(--clouds); background-size: 180px 120px; display: flex; flex-direction: column; gap: 14px; }
+.statusbar { display: flex; gap: 3px; padding-top: 3px; font-size: 12px; }
+.statusbar span { box-shadow: var(--in); padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.statusbar span:first-child { flex: 1; min-width: 0; }
+@media (max-width: 560px) { .statusbar span.opt, .menubar .opt { display: none; } }
+
+/* banner + nav */
+.banner { background: var(--panel); border: 3px solid var(--panel-deep); box-shadow: 4px 4px 0 var(--panel-deep); padding: 16px 16px 10px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; overflow: hidden; }
+.wordmark { font-family: var(--pixel); font-weight: 700; font-size: clamp(44px, 10vw, 76px); line-height: 1; color: var(--white); text-shadow: 4px 4px 0 var(--panel-deep), 6px 6px 0 var(--pink); letter-spacing: 0.02em; }
+.wordmark .bang { color: var(--yellow); }
+.tagline { font-family: var(--pixel); font-size: 16px; color: var(--yellow); }
+.marquee { width: 100%; overflow: hidden; white-space: nowrap; border-top: 2px dotted rgba(255, 255, 255, 0.5); padding-top: 6px; margin-top: 4px; color: var(--white); font-family: var(--pixel); font-size: 15px; }
+.marquee span { display: inline-block; padding-left: 100%; animation: scroll 26s linear infinite; }
+@keyframes scroll { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .marquee span { animation: none; padding-left: 0; } }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; padding: 2px 0; }
+.navlink { border: 0; background: none; padding: 4px 2px; font-family: var(--pixel); font-size: 19px; color: var(--white); text-decoration: underline; text-shadow: 2px 2px 0 var(--panel-deep); }
+.navlink:hover { color: var(--yellow); }
+.navlink[aria-current="page"] { color: var(--yellow); text-decoration: none; }
+.navlink[aria-current="page"]::before { content: "\25B6  "; }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 840px) { .cols { grid-template-columns: minmax(0, 1fr) 260px; } }
+.main, .sidebar { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* blue panels and grey boxes */
+.panel { background: var(--panel); border: 3px solid var(--panel-deep); box-shadow: 4px 4px 0 var(--panel-deep); color: var(--white); padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel h1 { font-family: var(--pixel); font-weight: 700; font-size: clamp(24px, 4vw, 32px); line-height: 1.1; text-shadow: 3px 3px 0 var(--panel-deep); }
+.panel p.lede { max-width: 62ch; }
+.panel .eyebrow { font-family: var(--pixel); color: var(--yellow); font-size: 15px; }
+.box { background: var(--win); box-shadow: var(--out); color: var(--black); padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.box h2 { font-family: var(--pixel); font-size: 20px; font-weight: 600; }
+.sub { font-size: 12px; color: var(--muted); }
+.sec-title { align-self: center; font-family: var(--pixel); font-size: 18px; color: var(--white); text-decoration: underline; text-underline-offset: 5px; text-shadow: 2px 2px 0 var(--panel-deep); text-transform: uppercase; letter-spacing: 0.06em; }
+
+fieldset { margin: 0; border: 2px groove var(--win-light); padding: 10px 10px 12px; min-width: 0; }
+legend { padding: 0 4px; font-weight: bold; font-size: 13px; }
+.groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 620px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+label.field { display: flex; flex-direction: column; gap: 4px; font-weight: bold; font-size: 13px; min-width: 0; }
+.input, textarea.input { width: 100%; min-height: 36px; padding: 6px 8px; background: var(--white); border: 0; box-shadow: var(--in); color: var(--black); font-family: var(--body); font-size: 14px; border-radius: 0; }
+textarea.input { min-height: 76px; resize: vertical; }
+.input::placeholder { color: #8a8a8a; }
+.input:focus { outline: 1px dotted var(--black); outline-offset: -5px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 620px) { .split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.btn { min-height: 32px; padding: 0 14px; border: 0; background: var(--win); box-shadow: var(--out); color: var(--black); font-size: 13px; font-weight: bold; }
+.btn:active:not([disabled]) { box-shadow: var(--in); }
+.btn[disabled] { color: var(--win-dark); text-shadow: 1px 1px 0 var(--white); cursor: not-allowed; }
+.btn.yellow { background: var(--yellow); box-shadow: none; border: 2px solid var(--black); box-shadow: 2px 2px 0 var(--black); font-family: var(--pixel); font-size: 15px; font-weight: 600; }
+.btn.yellow:active:not([disabled]) { transform: translate(2px, 2px); box-shadow: none; }
+.btn.big { min-height: 48px; padding: 0 24px; background: var(--white); border: 3px solid var(--panel); box-shadow: 3px 3px 0 var(--panel-deep); color: var(--panel); font-family: var(--pixel); font-size: 22px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.btn.big:active:not([disabled]) { transform: translate(3px, 3px); box-shadow: none; }
+.btn.danger { color: var(--red); }
+.btn.danger.armed { background: var(--yellow); }
+
+.chip { min-height: 32px; padding: 0 10px; border: 0; background: var(--win); box-shadow: var(--out); color: var(--black); font-size: 13px; }
+.chip[data-v="1"] { box-shadow: var(--in); background: var(--pressed); font-weight: bold; }
+.chip[data-v="2"] { background: var(--yellow); box-shadow: none; border: 2px solid var(--black); font-weight: bold; padding: 0 8px; }
+.chip[data-v="2"]::before { content: "\2605 "; color: var(--pink); }
+.chip.custom { font-style: italic; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--black); }
+
+.radios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+@media (min-width: 620px) { .radios { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.radios label, .check { display: flex; align-items: flex-start; gap: 6px; cursor: pointer; font-size: 13px; }
+.radios label span { display: block; font-size: 11px; color: var(--muted); }
+.radios input, .check input { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--title-a); flex: none; }
+.check { font-weight: bold; align-items: center; }
+
+.ai-box { background: var(--white); border: 2px dashed var(--pink); padding: 12px; display: flex; flex-direction: column; gap: 10px; color: var(--black); }
+.ai-box .tag { font-family: var(--pixel); font-size: 17px; color: var(--pink); }
+
+.savebar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.status { font-size: 13px; font-weight: bold; min-height: 1.4em; }
+.status.ok { color: var(--green); }
+.status.err { color: var(--red); }
+.notice { background: var(--yellow); color: var(--black); border: 2px solid var(--black); padding: 8px 10px; font-size: 13px; font-weight: bold; }
+
+/* sidebar */
+.side-h { background: var(--panel); color: var(--white); border: 2px solid var(--white); padding: 3px 8px; font-family: var(--pixel); font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; }
+.side-block { background: var(--panel); border: 3px solid var(--panel-deep); box-shadow: 4px 4px 0 var(--panel-deep); padding: 10px; display: flex; flex-direction: column; gap: 10px; color: var(--white); }
+.odo-group { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.odo-wrap { display: flex; flex-direction: column; gap: 2px; }
+.odo { display: flex; gap: 2px; }
+.odo span { width: 24px; height: 36px; display: grid; place-items: center; font-family: var(--digit); font-size: 34px; line-height: 1; color: #1a0040; background: linear-gradient(180deg, #fff27a 0%, #ff8ad8 55%, #9a6cff 100%); border: 2px solid var(--black); }
+.odo-wrap small { font-size: 10px; color: #d7defe; text-transform: uppercase; letter-spacing: 0.05em; }
+.hot { display: flex; flex-direction: column; gap: 6px; }
+.hot li { display: flex; align-items: center; gap: 8px; background: var(--win); color: var(--black); box-shadow: var(--out); padding: 5px 6px; font-size: 13px; }
+.hot ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.hot .rk { font-family: var(--digit); font-size: 22px; width: 18px; text-align: center; color: var(--panel); }
+.hot .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
+.hot .ct { font-family: var(--digit); font-size: 20px; }
+.side-note { font-size: 11px; color: #d7defe; }
+
+/* crowd */
+.rank { display: flex; flex-direction: column; gap: 8px; }
+.rank-row { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
+.rank-row .name { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 18px; background: var(--white); box-shadow: var(--in); padding: 3px; display: flex; gap: 0; }
+.bar .f { background: repeating-linear-gradient(90deg, var(--title-a) 0 8px, transparent 8px 10px); }
+.bar .y { background: repeating-linear-gradient(90deg, #7f9cff 0 8px, transparent 8px 10px); }
+.rank-row .n { font-family: var(--digit); font-size: 20px; white-space: nowrap; text-align: right; }
+
+.posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 700px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.post { background: var(--win); box-shadow: var(--out); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.post-top { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 2px solid var(--black); font-family: var(--pixel); font-size: 20px; font-weight: 700; color: var(--white); text-shadow: 2px 2px 0 var(--black); }
+.who { flex: 1; min-width: 0; }
+.who b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.who span { font-size: 12px; color: var(--muted); }
+.pill { font-size: 11px; font-weight: bold; padding: 1px 6px; border: 1px solid var(--black); background: var(--white); white-space: nowrap; }
+.pill.me { background: var(--yellow); }
+.pill.drive { background: #ffd0d0; }
+.mini { display: flex; flex-wrap: wrap; gap: 4px; }
+.mini span { font-size: 12px; padding: 1px 6px; background: var(--white); box-shadow: var(--in); }
+.mini span.fav { background: var(--yellow); box-shadow: none; border: 1px solid var(--black); font-weight: bold; }
+.mini span.fav::before { content: "\2605 "; color: var(--pink); }
+.mini span.cu { font-style: italic; }
+.line { font-size: 13px; overflow-wrap: anywhere; }
+.line em { font-style: normal; font-weight: bold; color: var(--title-a); margin-right: 4px; }
+.line.no em { color: var(--red); }
+.post .actions { display: flex; justify-content: flex-end; }
+
+.empty { background: var(--white); color: var(--black); padding: 18px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; border: 8px solid transparent; border-image: repeating-linear-gradient(45deg, var(--black) 0 10px, var(--yellow) 10px 20px) 8; }
+.empty b { font-family: var(--pixel); font-size: 20px; }
+
+/* shopping list */
+.tablewrap { overflow-x: auto; background: var(--white); box-shadow: var(--in); padding: 2px; }
+table { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 13px; }
+th { background: var(--title-a); color: var(--white); text-align: left; padding: 5px 8px; font-size: 12px; }
+td { padding: 6px 8px; vertical-align: top; box-shadow: inset 1px 1px var(--win-dark), inset -1px -1px var(--win-light); }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td .why { display: block; color: var(--muted); font-size: 12px; }
+tr.cat-row td { box-shadow: none; background: var(--yellow); font-family: var(--pixel); font-size: 15px; padding: 3px 8px; }
+tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
+.tips { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.stream { white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 12px; max-height: 160px; overflow: auto; background: var(--black); color: #33ff66; padding: 8px; }
+
+.foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; color: var(--white); font-size: 11px; text-align: center; }
+.badge88 { display: inline-flex; align-items: center; justify-content: center; width: 88px; height: 31px; border: 1px solid var(--black); font-family: var(--pixel); font-size: 11px; line-height: 1.1; }
+.badge88.a { background: linear-gradient(var(--black), #333); color: var(--yellow); }
+.badge88.b { background: var(--white); color: var(--title-a); }
+.badge88.c { background: var(--pink); color: var(--white); }
+.size-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.size-row .field { width: 12rem; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="tt">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#fff"/><rect x="3" y="2" width="10" height="5" fill="#ffff33"/><rect x="3" y="2" width="1" height="5" fill="#fff"/><rect x="12" y="2" width="1" height="5" fill="#fff"/><rect x="4" y="7" width="8" height="1" fill="#fff"/><rect x="7" y="8" width="2" height="5" fill="#fff"/><rect x="5" y="13" width="6" height="1" fill="#fff"/></svg>
+      toast.exe - NYE Drink List
+    </span>
+    <span class="tb-btns" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+  </div>
+  <div class="menubar" aria-hidden="true">
+    <span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span class="opt"><u>F</u>avorites</span><span><u>H</u>elp</span>
+  </div>
+  <div class="addr">
+    <span>Address</span>
+    <span class="field" id="addr">C:\PARTY\NYE2027\MYDRINKS.HTM</span>
+  </div>
+
+  <div class="page">
+    <header class="banner">
+      <div class="wordmark">toast<span class="bang">!</span></div>
+      <div class="tagline">The official NYE 2026 &rarr; 2027 drink survey</div>
+      <div class="marquee" aria-hidden="true"><span>*** Party starts 31.12 at 20:00 *** Pick your drinks before the host goes shopping *** Midnight toast for everyone *** Drivers get the good alcohol-free bubbly *** Bring ice! ***</span></div>
+    </header>
+
+    <nav class="nav" aria-label="Sections">
+      <button class="navlink" type="button" data-view="me">My drinks</button>
+      <button class="navlink" type="button" data-view="crowd">Crowd <span id="nav-count"></span></button>
+      <button class="navlink" type="button" data-view="list">Shopping list</button>
+    </nav>
+
+    <div class="notice" id="setup-note" hidden>Setup not finished: paste the Apps Script web app URL into SCRIPT_URL in index.html.</div>
+
+    <div class="cols">
+      <div class="main">
+        <section class="main" id="view-me" aria-labelledby="me-title">
+          <div class="panel">
+            <span class="eyebrow">31 December, from 20:00</span>
+            <h1 id="me-title">What are you drinking on New Year's Eve?</h1>
+            <p class="lede">Pick what you'd drink and mark your favorites. Not on the list? Add your own. Everyone's answers add up to one shopping list, so nobody toasts with warm beer at midnight.</p>
+          </div>
+
+          <form class="box" id="form" autocomplete="off">
+            <label class="field" for="f-name">Your name
+              <input class="input" id="f-name" maxlength="40" placeholder="The name your friends call you">
+            </label>
+            <div class="legend" aria-hidden="true">
+              <span><i style="background: var(--pressed)"></i>Click once: I'd drink it</span>
+              <span><i style="background: var(--yellow)"></i>Click twice: favorite</span>
+              <span>Third click clears it</span>
+            </div>
+            <div class="groups" id="cats"></div>
+
+            <fieldset>
+              <legend>Your own drinks</legend>
+              <div class="row" style="margin-bottom:8px">
+                <input class="input" id="custom-in" maxlength="40" placeholder="Hot chocolate with rum, Jägermeister..." style="flex:1;min-width:12rem;width:auto">
+                <button class="btn" type="button" id="custom-add">Add</button>
+              </div>
+              <div class="row" id="custom-row"></div>
+              <p class="sub" id="custom-hint">Anything the lists above miss. Your own drinks work like the others: click to make one a favorite or remove it.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>How hard are you celebrating?</legend>
+              <div class="radios" id="amount"></div>
+            </fieldset>
+
+            <label class="check" for="f-driver"><input type="checkbox" id="f-driver"> I'm driving home</label>
+
+            <div class="split">
+              <label class="field" for="f-avoid">Hard no's or allergies
+                <input class="input" id="f-avoid" maxlength="200" placeholder="Whisky, anything with nuts">
+              </label>
+              <label class="field" for="f-bring">I'll bring
+                <input class="input" id="f-bring" maxlength="200" placeholder="A bottle of red, ice">
+              </label>
+            </div>
+            <label class="field" for="f-notes">Brands, mixers, anything else
+              <textarea class="input" id="f-notes" maxlength="500" placeholder="Hendrick's if possible, tonic not soda, lots of ice"></textarea>
+            </label>
+
+            <div class="savebar">
+              <span class="status" id="save-status"></span>
+              <div class="row">
+                <button class="btn danger" type="button" id="remove" hidden>Remove my answers</button>
+                <button class="btn big" type="submit" id="save">SAVE</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="main" id="view-crowd" aria-labelledby="crowd-title" hidden>
+          <div class="panel">
+            <span class="eyebrow">Everyone's answers</span>
+            <h1 id="crowd-title">The crowd</h1>
+            <p class="lede">What the guests want, favorites first.</p>
+          </div>
+          <div class="main" id="crowd-body"></div>
+        </section>
+
+        <section class="main" id="view-list" aria-labelledby="list-title" hidden>
+          <div class="panel">
+            <span class="eyebrow">Calculated from the answers</span>
+            <h1 id="list-title">Shopping list</h1>
+            <p class="lede">About 5 glasses per bottle of wine or bubbly, 17 drinks per bottle of spirits, and a party from 20:00 to 03:00. Guests who did not answer are counted like the average guest.</p>
+          </div>
+          <div class="box">
+            <div class="size-row">
+              <label class="field" for="h-guests">Guests expected in total
+                <input class="input" id="h-guests" type="number" min="1" max="300" inputmode="numeric">
+              </label>
+              <span class="sub" id="size-note"></span>
+            </div>
+          </div>
+          <div class="main" id="list-body"></div>
+        </section>
+      </div>
+
+      <aside class="sidebar" aria-label="Party stats">
+        <div class="side-block">
+          <div class="side-h">Countdown</div>
+          <div class="odo-group" id="countdown"></div>
+          <p class="side-note">to midnight, Bucharest time</p>
+        </div>
+        <div class="side-block">
+          <div class="side-h">Guests signed</div>
+          <div class="odo-group" id="guest-odo"></div>
+          <button class="btn yellow" type="button" id="side-cta">Add your drinks</button>
+        </div>
+        <div class="side-block">
+          <div class="side-h">Hot right now</div>
+          <div class="hot" id="hot"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="foot">
+      <span class="badge88 a">BEST VIEWED<br>AT 800&times;600</span>
+      <span class="badge88 b">HOSTED ON<br>GITHUB PAGES</span>
+      <span class="badge88 c">DRINK<br>RESPONSIBLY</span>
+    </footer>
+  </div>
+
+  <div class="statusbar">
+    <span id="sb-status">Done</span>
+    <span id="sb-guests">0 guests</span>
+    <span class="opt">My Computer</span>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = '';
+
+(() => {
+  const CATALOG = [
+    { id: 'bubbly', label: 'Bubbly', items: [['champagne', 'Champagne'], ['prosecco', 'Prosecco'], ['cava', 'Cava / Crémant'], ['spumant', 'Local sparkling']] },
+    { id: 'wine', label: 'Wine', items: [['red', 'Red wine'], ['white', 'White wine'], ['rose', 'Rosé'], ['mulled', 'Mulled wine']] },
+    { id: 'beer', label: 'Beer & cider', items: [['lager', 'Lager'], ['craft', 'Craft / IPA'], ['dark', 'Dark beer'], ['cider', 'Cider']] },
+    { id: 'spirits', label: 'Spirits', items: [['whisky', 'Whisky'], ['vodka', 'Vodka'], ['gin', 'Gin'], ['rum', 'Rum'], ['tequila', 'Tequila'], ['plum', 'Plum brandy'], ['liqueur', 'Liqueur']] },
+    { id: 'cocktails', label: 'Cocktails', items: [['spritz', 'Aperol Spritz'], ['gt', 'Gin & Tonic'], ['mojito', 'Mojito'], ['cubalibre', 'Cuba Libre'], ['espresso', 'Espresso Martini'], ['negroni', 'Negroni']] },
+    { id: 'zero', label: 'Zero proof', items: [['zerobubbly', 'Alcohol-free bubbly'], ['mocktail', 'Mocktails'], ['soda', 'Cola / soda'], ['juice', 'Juice'], ['water', 'Sparkling water'], ['coffee', 'Coffee']] },
+  ];
+  const LABEL = {};
+  const CAT_OF = {};
+  CATALOG.forEach(c => c.items.forEach(([id, l]) => { LABEL[id] = l; CAT_OF[id] = c.id; }));
+  const BY_LABEL = {};
+  Object.entries(LABEL).forEach(([id, l]) => { BY_LABEL[l.toLowerCase()] = id; });
+  const AMOUNTS = [
+    ['Not drinking', 'Zero proof only'],
+    ['A glass or two', 'Toast and chill'],
+    ['Steady pace', 'All evening'],
+    ['All night', 'Until sunrise'],
+  ];
+  const MAX_CUSTOM = 10;
+  const MIDNIGHT = Date.UTC(2026, 11, 31, 22, 0, 0);
+  const AVATAR = ['#2a4bff', '#ff2fa0', '#00a86b', '#8a3ffc', '#ff7a00', '#00a0c8', '#c2185b', '#6b8e00'];
+  const FILES = { me: 'MYDRINKS.HTM', crowd: 'CROWD.HTM', list: 'SHOPPING.HTM' };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) {
+      if (c == null || c === false) continue;
+      n.append(c.nodeType ? c : document.createTextNode(String(c)));
+    }
+    return n;
+  }
+  const norm = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const hex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => b.toString(16).padStart(2, '0')).join('');
+  const blankDraft = () => ({ name: '', picks: {}, custom: [], amount: null, driver: false, avoid: '', bring: '', notes: '' });
+
+  const S = {
+    id: null, guests: [], loaded: false, loadError: false, saving: false,
+    draft: blankDraft(), dirty: false, adopted: false,
+  };
+
+  function identity() {
+    let id = null;
+    try { id = JSON.parse(localStorage.getItem('nye-id') || 'null'); } catch (e) {}
+    if (!id || !/^g[0-9a-f]{16}$/.test(id.key) || !/^[0-9a-f]{32}$/.test(id.token)) {
+      id = { key: 'g' + hex(8), token: hex(16) };
+      try { localStorage.setItem('nye-id', JSON.stringify(id)); } catch (e) {}
+    }
+    return id;
+  }
+
+  // ---------- backend (Google Apps Script) ----------
+  async function apiGet() {
+    const r = await fetch(SCRIPT_URL + (SCRIPT_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const j = await r.json();
+    if (!j.ok) throw { code: j.error || 'error' };
+    return Array.isArray(j.guests) ? j.guests : [];
+  }
+  async function apiPost(body) {
+    const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!j.ok) throw { code: j.error || 'error' };
+    return j;
+  }
+  async function load() {
+    if (!SCRIPT_URL) return;
+    try {
+      S.guests = (await apiGet()).filter(g => g && typeof g.key === 'string');
+      S.loaded = true; S.loadError = false;
+    } catch (e) {
+      S.loadError = true;
+    }
+    renderAll();
+  }
+
+  // ---------- routing ----------
+  const VIEWS = ['me', 'crowd', 'list'];
+  function go(v) { location.hash = v; route(); window.scrollTo(0, 0); }
+  function route() {
+    const h = location.hash.replace('#', '');
+    const v = VIEWS.includes(h) ? h : 'me';
+    VIEWS.forEach(x => { $('#view-' + x).hidden = x !== v; });
+    document.querySelectorAll('.navlink').forEach(b => {
+      if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    $('#addr').textContent = 'C:\\PARTY\\NYE2027\\' + FILES[v];
+  }
+  document.querySelectorAll('.navlink').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+  $('#side-cta').addEventListener('click', () => { go('me'); $('#f-name').focus(); });
+  window.addEventListener('hashchange', route);
+
+  // ---------- odometers ----------
+  function odo(value, digits, caption) {
+    const s = String(Math.max(0, value)).padStart(digits, '0');
+    return el('div', { class: 'odo-wrap', role: 'img', 'aria-label': `${value} ${caption}` },
+      el('div', { class: 'odo', 'aria-hidden': 'true' }, [...s].map(d => el('span', { text: d }))),
+      el('small', { text: caption, 'aria-hidden': 'true' }));
+  }
+  function tick() {
+    const box = $('#countdown');
+    const ms = MIDNIGHT - Date.now();
+    if (ms <= 0) { box.replaceChildren(el('p', { class: 'tagline', text: 'Happy 2027!' })); return; }
+    const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60;
+    box.replaceChildren(odo(d, 2, 'days'), odo(h, 2, 'hours'), odo(m, 2, 'min'));
+  }
+  tick(); setInterval(tick, 30000);
+
+  // ---------- form ----------
+  function buildForm() {
+    const cats = $('#cats');
+    CATALOG.forEach(c => {
+      const row = el('div', { class: 'row' });
+      c.items.forEach(([id, label]) => {
+        row.append(el('button', {
+          type: 'button', class: 'chip', 'data-id': id, 'data-v': '0', 'aria-pressed': 'false', text: label,
+          onclick: () => {
+            const v = ((S.draft.picks[id] || 0) + 1) % 3;
+            if (v) S.draft.picks[id] = v; else delete S.draft.picks[id];
+            markDirty(); paintChip(id);
+          },
+        }));
+      });
+      cats.append(el('fieldset', {}, el('legend', { text: c.label }), row));
+    });
+    const radios = $('#amount');
+    AMOUNTS.forEach(([t, s], i) => {
+      const id = 'amt-' + i;
+      const input = el('input', { type: 'radio', name: 'amount', id, value: String(i) });
+      input.addEventListener('change', () => { S.draft.amount = i; markDirty(); });
+      radios.append(el('label', { for: id }, input, el('div', {}, t, el('span', { text: s }))));
+    });
+    const bind = (sel, key) => $(sel).addEventListener('input', e => { S.draft[key] = e.target.value; markDirty(); });
+    bind('#f-name', 'name'); bind('#f-avoid', 'avoid'); bind('#f-bring', 'bring'); bind('#f-notes', 'notes');
+    $('#f-driver').addEventListener('change', e => { S.draft.driver = e.target.checked; markDirty(); });
+    $('#form').addEventListener('submit', e => { e.preventDefault(); save(); });
+    $('#remove').addEventListener('click', removeMine);
+    $('#custom-add').addEventListener('click', addCustomFromInput);
+    $('#custom-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustomFromInput(); } });
+  }
+  function paintChip(id) {
+    const b = document.querySelector(`.chip[data-id="${id}"]`);
+    const v = S.draft.picks[id] || 0;
+    b.dataset.v = String(v);
+    b.setAttribute('aria-pressed', v ? 'true' : 'false');
+    b.setAttribute('aria-label', LABEL[id] + (v === 2 ? ', favorite' : v === 1 ? ', would drink' : ''));
+  }
+  function addCustom(name, v) {
+    const clean = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    if (!clean) return 'empty';
+    const cat = BY_LABEL[norm(clean)];
+    if (cat) { S.draft.picks[cat] = Math.max(S.draft.picks[cat] || 0, v); paintChip(cat); return 'catalog'; }
+    const hit = S.draft.custom.find(c => norm(c.name) === norm(clean));
+    if (hit) { hit.v = Math.max(hit.v, v); return 'dup'; }
+    if (S.draft.custom.length >= MAX_CUSTOM) return 'full';
+    S.draft.custom.push({ name: clean, v });
+    return 'added';
+  }
+  function addCustomFromInput() {
+    const input = $('#custom-in');
+    const r = addCustom(input.value, 1);
+    const hint = $('#custom-hint');
+    if (r === 'empty') { input.focus(); return; }
+    if (r === 'full') { hint.textContent = `You can add up to ${MAX_CUSTOM} of your own drinks. Remove one first.`; return; }
+    hint.textContent = r === 'catalog' ? 'That one is already in the lists above, so it is marked there.' : 'Added. Click it again to make it a favorite.';
+    input.value = '';
+    markDirty(); renderCustom();
+  }
+  function renderCustom() {
+    const row = $('#custom-row');
+    row.replaceChildren(...S.draft.custom.map((c, i) => el('button', {
+      type: 'button', class: 'chip custom', 'data-v': String(c.v), 'aria-pressed': 'true',
+      'aria-label': c.name + (c.v === 2 ? ', favorite' : ', would drink'), text: c.name,
+      onclick: () => {
+        const nv = (c.v + 1) % 3;
+        if (nv) c.v = nv; else S.draft.custom.splice(i, 1);
+        markDirty(); renderCustom();
+      },
+    })));
+  }
+  function fillForm() {
+    const d = S.draft;
+    $('#f-name').value = d.name || '';
+    $('#f-avoid').value = d.avoid || '';
+    $('#f-bring').value = d.bring || '';
+    $('#f-notes').value = d.notes || '';
+    $('#f-driver').checked = !!d.driver;
+    document.querySelectorAll('#amount input').forEach(r => { r.checked = Number(r.value) === d.amount; });
+    Object.keys(LABEL).forEach(paintChip);
+    renderCustom();
+  }
+  function markDirty() {
+    S.dirty = true;
+    setStatus('#save-status', 'Unsaved changes', '');
+  }
+  function setStatus(sel, msg, kind) {
+    const n = $(sel); n.textContent = msg; n.className = 'status' + (kind ? ' ' + kind : '');
+    if (msg) $('#sb-status').textContent = msg;
+  }
+  function mine() { return S.guests.find(g => g.key === S.id.key) || null; }
+  function cleanCustom(list) {
+    return (Array.isArray(list) ? list : [])
+      .filter(c => c && typeof c.name === 'string' && c.name.trim() && (c.v === 1 || c.v === 2))
+      .slice(0, MAX_CUSTOM).map(c => ({ name: c.name.trim().slice(0, 40), v: c.v }));
+  }
+  function cleanPicks(p) {
+    return Object.fromEntries(Object.entries(p && typeof p === 'object' ? p : {}).filter(([k, v]) => LABEL[k] && (v === 1 || v === 2)));
+  }
+
+  function adoptOwn() {
+    const g = mine();
+    if (g && !S.dirty && !S.adopted) {
+      S.draft = {
+        name: g.name || '', picks: cleanPicks(g.picks), custom: cleanCustom(g.custom),
+        amount: Number.isInteger(g.amount) ? g.amount : null,
+        driver: !!g.driver, avoid: g.avoid || '', bring: g.bring || '', notes: g.notes || '',
+      };
+      S.adopted = true;
+      fillForm();
+      setStatus('#save-status', 'Your saved answers are loaded. Change anything and save again.', '');
+    }
+    $('#remove').hidden = !g;
+  }
+
+  async function save() {
+    if (!SCRIPT_URL) { setStatus('#save-status', 'Saving is not set up yet. Tell the host.', 'err'); return; }
+    const name = (S.draft.name || '').trim();
+    if (!name) { setStatus('#save-status', 'Add your name so people know whose drinks these are.', 'err'); $('#f-name').focus(); return; }
+    if (!Object.keys(S.draft.picks).length && !S.draft.custom.length && S.draft.amount == null) {
+      setStatus('#save-status', 'Pick at least one drink, or choose how hard you are celebrating.', 'err'); return;
+    }
+    const btn = $('#save'); btn.disabled = true; S.saving = true;
+    setStatus('#save-status', 'Saving...', '');
+    const guest = {
+      name: name.slice(0, 40),
+      picks: cleanPicks(S.draft.picks),
+      custom: cleanCustom(S.draft.custom),
+      amount: Number.isInteger(S.draft.amount) ? S.draft.amount : null,
+      driver: !!S.draft.driver,
+      avoid: (S.draft.avoid || '').slice(0, 200),
+      bring: (S.draft.bring || '').slice(0, 200),
+      notes: (S.draft.notes || '').slice(0, 500),
+    };
+    try {
+      await apiPost({ action: 'save', key: S.id.key, token: S.id.token, guest });
+      S.dirty = false; S.adopted = true;
+      setStatus('#save-status', 'Saved! Everyone can see your drinks in Crowd.', 'ok');
+      await load();
+    } catch (e) {
+      const code = e && e.code;
+      setStatus('#save-status', code === 'full' ? 'The list is full and cannot take more answers. Tell the host.'
+        : code === 'not_yours' ? 'This browser cannot change that answer. Reload the page and try again.'
+        : 'Could not save right now. Check your connection and press Save again.', 'err');
+    } finally {
+      btn.disabled = false; S.saving = false;
+    }
+  }
+
+  let removeArmed = null;
+  async function removeMine() {
+    const b = $('#remove');
+    if (!removeArmed) {
+      b.classList.add('armed'); b.textContent = 'Click again to remove';
+      removeArmed = setTimeout(() => { removeArmed = null; b.classList.remove('armed'); b.textContent = 'Remove my answers'; }, 4000);
+      return;
+    }
+    clearTimeout(removeArmed); removeArmed = null;
+    b.classList.remove('armed'); b.textContent = 'Remove my answers';
+    try {
+      await apiPost({ action: 'delete', key: S.id.key, token: S.id.token });
+      S.draft = blankDraft(); S.dirty = false; S.adopted = false;
+      fillForm(); b.hidden = true;
+      setStatus('#save-status', 'Your answers are removed.', 'ok');
+      await load();
+    } catch (e) {
+      setStatus('#save-status', 'Could not remove your answers. Try again in a moment.', 'err');
+    }
+  }
+
+  // ---------- crowd ----------
+  function tally() {
+    const by = {};
+    Object.keys(LABEL).forEach(id => { by[id] = { id, label: LABEL[id], fav: 0, yes: 0, custom: false }; });
+    S.guests.forEach(g => {
+      Object.entries(cleanPicks(g.picks)).forEach(([id, v]) => { if (v === 2) by[id].fav++; else by[id].yes++; });
+      cleanCustom(g.custom).forEach(c => {
+        const k = 'c:' + norm(c.name);
+        if (!by[k]) by[k] = { id: k, label: c.name, fav: 0, yes: 0, custom: true };
+        if (c.v === 2) by[k].fav++; else by[k].yes++;
+      });
+    });
+    return Object.values(by).filter(r => r.fav + r.yes > 0)
+      .sort((a, b) => (b.fav * 2 + b.yes) - (a.fav * 2 + a.yes) || b.fav - a.fav || a.label.localeCompare(b.label));
+  }
+  function colorFor(id) {
+    let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return AVATAR[h % AVATAR.length];
+  }
+  function initials(name) {
+    return (name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+  }
+
+  function renderSide(ranked) {
+    const n = S.guests.length;
+    $('#guest-odo').replaceChildren(odo(n, 4, n === 1 ? 'guest so far' : 'guests so far'));
+    $('#sb-guests').textContent = `${n} guest${n === 1 ? '' : 's'}`;
+    $('#nav-count').textContent = n ? `(${n})` : '';
+    const hot = $('#hot');
+    if (!ranked.length) { hot.replaceChildren(el('p', { class: 'side-note', text: 'The top drinks show up here once guests answer.' })); return; }
+    hot.replaceChildren(el('ol', {}, ranked.slice(0, 5).map((r, i) => el('li', {},
+      el('span', { class: 'rk', text: String(i + 1) }),
+      el('span', { class: 'nm', text: r.label, title: r.label }),
+      el('span', { class: 'ct', text: String(r.fav + r.yes), 'aria-label': `${r.fav + r.yes} people` })))));
+  }
+
+  function renderCrowd() {
+    const body = $('#crowd-body'); body.replaceChildren();
+    const n = S.guests.length;
+    const ranked = tally();
+    renderSide(ranked);
+    if (!S.loaded) {
+      body.append(el('div', { class: 'empty' },
+        el('b', { text: !SCRIPT_URL ? 'Saving is not set up yet.' : S.loadError ? 'The answers cannot be reached right now.' : 'Loading answers...' }),
+        el('span', { text: S.loadError ? 'Check your connection. The page tries again every 30 seconds.' : 'Everyone who saves their drinks appears here.' })));
+      return;
+    }
+    if (!n) {
+      body.append(el('div', { class: 'empty' },
+        el('b', { text: 'Under construction: no answers yet' }),
+        el('span', { text: 'Be the first: pick your drinks, then share this page with the guests.' }),
+        el('button', { class: 'btn yellow', type: 'button', text: 'Pick my drinks', onclick: () => go('me') })));
+      return;
+    }
+    const drivers = S.guests.filter(g => g.driver).length;
+    const zero = S.guests.filter(g => g.amount === 0 || g.driver).length;
+    const box = el('div', { class: 'box' },
+      el('h2', { text: 'Crowd favorites' }),
+      el('p', { class: 'sub', text: `${n} answer${n === 1 ? '' : 's'} \u00b7 ${zero} need an alcohol-free toast \u00b7 ${drivers} driving home` }),
+      el('div', { class: 'legend' },
+        el('span', {}, el('i', { style: 'background: var(--title-a)' }), 'Favorite'),
+        el('span', {}, el('i', { style: 'background: #7f9cff' }), 'Would drink it'),
+        el('span', { text: 'Number = people in total' })));
+    if (ranked.length) {
+      const max = Math.max(...ranked.map(r => r.fav + r.yes));
+      const list = el('div', { class: 'rank' });
+      ranked.slice(0, 20).forEach(r => {
+        list.append(el('div', { class: 'rank-row' },
+          el('span', { class: 'name', text: r.label + (r.custom ? ' *' : ''), title: r.label }),
+          el('div', { class: 'bar', role: 'img', 'aria-label': `${r.label}: ${r.fav} favorite, ${r.yes} would drink` },
+            el('span', { class: 'f', style: `width:${(r.fav / max) * 100}%` }),
+            el('span', { class: 'y', style: `width:${(r.yes / max) * 100}%` })),
+          el('span', { class: 'n', text: String(r.fav + r.yes) })));
+      });
+      box.append(list);
+      if (ranked.some(r => r.custom)) box.append(el('p', { class: 'sub', text: '* added by guests' }));
+    }
+    body.append(box, el('div', { class: 'sec-title', text: 'Recent answers' }));
+
+    const grid = el('div', { class: 'posts' });
+    [...S.guests].sort((a, b) => (a.key === S.id.key ? -1 : b.key === S.id.key ? 1 : String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))).forEach(g => {
+      const picks = Object.entries(cleanPicks(g.picks));
+      const cust = cleanCustom(g.custom);
+      const favs = [...picks.filter(([, v]) => v === 2).map(([k]) => [LABEL[k], false]), ...cust.filter(c => c.v === 2).map(c => [c.name, true])];
+      const yes = [...picks.filter(([, v]) => v === 1).map(([k]) => [LABEL[k], false]), ...cust.filter(c => c.v === 1).map(c => [c.name, true])];
+      const amount = Number.isInteger(g.amount) && AMOUNTS[g.amount] ? AMOUNTS[g.amount][0] : 'Pace not set';
+      grid.append(el('article', { class: 'post' },
+        el('div', { class: 'post-top' },
+          el('div', { class: 'avatar', style: `background:${colorFor(g.key)}`, 'aria-hidden': 'true', text: initials(g.name) }),
+          el('div', { class: 'who' }, el('b', { text: g.name || 'Someone' }), el('span', { text: amount })),
+          g.key === S.id.key ? el('span', { class: 'pill me', text: 'YOU' }) : null,
+          g.driver ? el('span', { class: 'pill drive', text: 'DRIVING' }) : null),
+        (favs.length || yes.length) ? el('div', { class: 'mini' },
+          favs.map(([f, c]) => el('span', { class: 'fav' + (c ? ' cu' : ''), text: f })),
+          yes.map(([f, c]) => el('span', { class: c ? 'cu' : null, text: f }))) : null,
+        g.avoid ? el('p', { class: 'line no' }, el('em', { text: 'No:' }), g.avoid) : null,
+        g.bring ? el('p', { class: 'line' }, el('em', { text: 'Brings:' }), g.bring) : null,
+        g.notes ? el('p', { class: 'line' }, el('em', { text: 'Notes:' }), g.notes) : null,
+      ));
+    });
+    body.append(grid);
+  }
+
+  // ---------- shopping list ----------
+  const ING = {
+    champagne: ['Bubbly', 'Champagne', 750, 'bottles 0.75 l'],
+    prosecco: ['Bubbly', 'Prosecco', 750, 'bottles 0.75 l'],
+    cava: ['Bubbly', 'Cava / Crémant', 750, 'bottles 0.75 l'],
+    spumant: ['Bubbly', 'Local sparkling wine', 750, 'bottles 0.75 l'],
+    red: ['Wine', 'Red wine', 750, 'bottles 0.75 l'],
+    white: ['Wine', 'White wine', 750, 'bottles 0.75 l'],
+    rose: ['Wine', 'Rosé', 750, 'bottles 0.75 l'],
+    lager: ['Beer & cider', 'Lager', 500, 'cans 0.5 l'],
+    craft: ['Beer & cider', 'Craft / IPA', 500, 'cans 0.5 l'],
+    dark: ['Beer & cider', 'Dark beer', 500, 'cans 0.5 l'],
+    cider: ['Beer & cider', 'Cider', 500, 'cans 0.5 l'],
+    whisky: ['Spirits', 'Whisky', 700, 'bottles 0.7 l'],
+    vodka: ['Spirits', 'Vodka', 700, 'bottles 0.7 l'],
+    gin: ['Spirits', 'Gin', 700, 'bottles 0.7 l'],
+    rum: ['Spirits', 'Rum', 700, 'bottles 0.7 l'],
+    tequila: ['Spirits', 'Tequila', 700, 'bottles 0.7 l'],
+    plum: ['Spirits', 'Plum brandy', 700, 'bottles 0.7 l'],
+    liqueur: ['Spirits', 'Liqueur', 700, 'bottles 0.7 l'],
+    aperol: ['Spirits', 'Aperol', 700, 'bottles 0.7 l'],
+    campari: ['Spirits', 'Campari', 700, 'bottles 0.7 l'],
+    vermouth: ['Spirits', 'Red vermouth', 750, 'bottles 0.75 l'],
+    coffeeliq: ['Spirits', 'Coffee liqueur', 700, 'bottles 0.7 l'],
+    zerobubbly: ['Mixers & zero proof', 'Alcohol-free bubbly', 750, 'bottles 0.75 l'],
+    tonic: ['Mixers & zero proof', 'Tonic water', 1000, 'bottles 1 l'],
+    cola: ['Mixers & zero proof', 'Cola', 2000, 'bottles 2 l'],
+    juice: ['Mixers & zero proof', 'Juice', 1000, 'cartons 1 l'],
+    sparkling: ['Mixers & zero proof', 'Sparkling water', 1500, 'bottles 1.5 l'],
+    lime: ['Extras', 'Limes', 1, 'pieces'],
+    mint: ['Extras', 'Fresh mint', 8, 'bunches'],
+    coffee: ['Extras', 'Coffee / espresso', 1, 'cups'],
+    spices: ['Extras', 'Mulled wine spices', 4, 'packs'],
+  };
+  const RECIPE = {
+    champagne: { champagne: 150 }, prosecco: { prosecco: 150 }, cava: { cava: 150 }, spumant: { spumant: 150 },
+    red: { red: 150 }, white: { white: 150 }, rose: { rose: 150 }, mulled: { red: 150, spices: 1 / 5 },
+    lager: { lager: 500 }, craft: { craft: 500 }, dark: { dark: 500 }, cider: { cider: 500 },
+    whisky: { whisky: 40 }, vodka: { vodka: 40, juice: 100 }, gin: { gin: 40, tonic: 120 }, rum: { rum: 40, cola: 120 },
+    tequila: { tequila: 40, lime: 0.25 }, plum: { plum: 40 }, liqueur: { liqueur: 40 },
+    spritz: { aperol: 60, prosecco: 90, sparkling: 30 }, gt: { gin: 50, tonic: 150, lime: 0.25 },
+    mojito: { rum: 50, sparkling: 100, lime: 0.5, mint: 1 }, cubalibre: { rum: 50, cola: 150, lime: 0.25 },
+    espresso: { vodka: 50, coffeeliq: 25, coffee: 1 }, negroni: { gin: 30, campari: 30, vermouth: 30 },
+    zerobubbly: { zerobubbly: 150 }, mocktail: { juice: 150, sparkling: 100, lime: 0.25 },
+    soda: { cola: 330 }, juice: { juice: 250 }, water: { sparkling: 330 }, coffee: { coffee: 1 },
+  };
+  const DRINKS_BY_PACE = [0, 2, 5, 8];
+  const BUBBLY = ['prosecco', 'champagne', 'cava', 'spumant'];
+
+  function planList(expected) {
+    const answered = S.guests.length;
+    const need = {};
+    const custom = {};
+    const add = (id, amount) => { need[id] = (need[id] || 0) + amount; };
+    const serve = (id, servings) => Object.entries(RECIPE[id]).forEach(([ing, amt]) => add(ing, amt * servings));
+    let unpicked = 0;
+
+    S.guests.forEach(g => {
+      const picks = cleanPicks(g.picks);
+      const cust = cleanCustom(g.custom);
+      const dry = g.driver || g.amount === 0;
+      const alcohol = dry ? 0 : DRINKS_BY_PACE[Number.isInteger(g.amount) ? g.amount : 2] - 1;
+      const zero = dry ? 6 : 2;
+
+      const boozy = Object.entries(picks).filter(([id]) => CAT_OF[id] !== 'zero');
+      const soft = Object.entries(picks).filter(([id]) => CAT_OF[id] === 'zero');
+      const pool = dry ? [] : [...boozy.map(([id, v]) => ['p', id, v]), ...cust.map(c => ['c', c.name, c.v])];
+      const zpool = soft.length ? soft.map(([id, v]) => ['p', id, v]) : [['p', 'water', 1], ['p', 'soda', 1]];
+      if (dry) cust.forEach(c => zpool.push(['c', c.name, c.v]));
+
+      const spread = (list, total) => {
+        const w = list.reduce((s, x) => s + x[2], 0);
+        list.forEach(([kind, id, v]) => {
+          const servings = total * v / w;
+          if (kind === 'p') serve(id, servings);
+          else { const k = norm(id); custom[k] = custom[k] || { name: id, servings: 0 }; custom[k].servings += servings; }
+        });
+      };
+      if (alcohol > 0) { if (pool.length) spread(pool, alcohol); else unpicked += alcohol; }
+      spread(zpool, zero);
+
+      if (dry) serve('zerobubbly', 1);
+      else {
+        const fav = BUBBLY.filter(b => picks[b]).sort((a, b) => picks[b] - picks[a])[0] || 'prosecco';
+        serve(fav, 1);
+      }
+    });
+
+    const factor = answered ? Math.max(1, expected / answered) : 1;
+    const items = [];
+    Object.entries(need).forEach(([ing, amount]) => {
+      const [cat, label, size, unit] = ING[ing];
+      const total = amount * factor;
+      const qty = Math.max(1, Math.ceil(total / size - 0.05));
+      const why = size >= 100 ? `about ${(total / 1000).toFixed(1)} l in total` : '';
+      items.push({ cat, label, qty, unit, why });
+    });
+    items.push({ cat: 'Extras', label: 'Ice', qty: Math.max(1, Math.ceil(expected * 0.5 / 2)), unit: 'bags 2 kg', why: 'about 0.5 kg per guest' });
+    items.push({ cat: 'Extras', label: 'Still water', qty: Math.max(1, Math.ceil(expected * 0.5 / 2)), unit: 'bottles 2 l', why: 'about 0.5 l per guest' });
+    const customs = Object.values(custom).map(c => ({ name: c.name, servings: Math.max(1, Math.round(c.servings * factor)) }))
+      .sort((a, b) => b.servings - a.servings);
+    return { items, customs, unpicked: Math.round(unpicked * factor), factor };
+  }
+
+  function renderList() {
+    const body = $('#list-body'); body.replaceChildren();
+    const answered = S.guests.length;
+    const gIn = $('#h-guests');
+    if (!gIn.dataset.touched && document.activeElement !== gIn) {
+      let saved = null;
+      try { saved = parseInt(localStorage.getItem('nye-expected'), 10); } catch (e) {}
+      gIn.value = String(saved || Math.max(answered, 1));
+    }
+    const expected = Math.max(1, Math.min(300, parseInt(gIn.value, 10) || answered || 1));
+    $('#size-note').textContent = answered ? `${answered} answered so far.` : '';
+
+    if (!answered) {
+      body.append(el('div', { class: 'empty' },
+        el('b', { text: 'Under construction' }),
+        el('span', { text: 'The list fills in as soon as the first guest saves their drinks.' })));
+      return;
+    }
+    const plan = planList(expected);
+    const cats = ['Bubbly', 'Wine', 'Beer & cider', 'Spirits', 'Mixers & zero proof', 'Extras'];
+    const tbody = el('tbody');
+    cats.forEach(c => {
+      const rows = plan.items.filter(i => i.cat === c).sort((a, b) => a.label.localeCompare(b.label));
+      if (!rows.length) return;
+      tbody.append(el('tr', { class: 'cat-row' }, el('td', { colspan: '2', text: c })));
+      rows.forEach(i => tbody.append(el('tr', {},
+        el('td', {}, i.label, i.why ? el('span', { class: 'why', text: i.why }) : null),
+        el('td', { class: 'num', text: `${i.qty} ${i.qty === 1 ? i.unit.replace(/^bunches/, 'bunch').replace(/^(\w+?)s\b/, '$1') : i.unit}` }))));
+    });
+    const card = el('div', { class: 'box' },
+      el('p', { class: 'sub', text: `For ${expected} guests, based on ${answered} answer${answered === 1 ? '' : 's'}. Everyone gets a glass of bubbly at midnight; drivers and non-drinkers get the alcohol-free kind.` }),
+      el('div', { class: 'tablewrap' }, el('table', {},
+        el('thead', {}, el('tr', {}, el('th', { text: 'Item' }), el('th', { class: 'num', text: 'Buy' }))),
+        tbody)));
+    if (plan.customs.length) {
+      card.append(el('h2', { text: "Guests' own drinks" }),
+        el('p', { class: 'sub', text: 'Check what each one needs.' }),
+        el('ul', { class: 'tips' }, plan.customs.map(c => el('li', { text: `${c.name}: about ${c.servings} serving${c.servings === 1 ? '' : 's'}` }))));
+    }
+    if (plan.unpicked) card.append(el('p', { class: 'sub', text: `About ${plan.unpicked} more drinks for guests who want to drink but picked nothing. Add a bit of the most popular.` }));
+    const bring = S.guests.filter(g => g.bring).map(g => [g.name || 'Someone', g.bring]);
+    if (bring.length) {
+      card.append(el('h2', { text: 'Already coming with guests' }),
+        el('p', { class: 'sub', text: 'Take these off the list.' }),
+        el('ul', { class: 'tips' }, bring.map(([n, b]) => el('li', {}, el('b', { text: n + ': ' }), b))));
+    }
+    const avoid = S.guests.filter(g => g.avoid).map(g => [g.name || 'Someone', g.avoid]);
+    if (avoid.length) {
+      card.append(el('h2', { text: "Hard no's" }),
+        el('ul', { class: 'tips' }, avoid.map(([n, a]) => el('li', {}, el('b', { text: n + ': ' }), a))));
+    }
+    body.append(card);
+  }
+  $('#h-guests').addEventListener('input', e => {
+    e.target.dataset.touched = '1';
+    try { localStorage.setItem('nye-expected', e.target.value); } catch (err) {}
+    renderList();
+  });
+
+  function renderAll() { renderCrowd(); renderList(); adoptOwn(); }
+
+  // ---------- boot ----------
+  S.id = identity();
+  buildForm(); fillForm(); route(); renderAll();
+  if (!SCRIPT_URL) { $('#setup-note').hidden = false; return; }
+  load();
+  setInterval(() => { if (document.visibilityState === 'visible' && !S.saving) load(); }, 30000);
+})();
+</script>
+</body>
+</html>
