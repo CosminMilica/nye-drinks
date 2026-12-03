@@ -223,7 +223,8 @@ tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
 .mini-win { max-width: none; margin: 0; box-shadow: var(--out), 4px 4px 0 var(--panel-deep); }
 .video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; box-shadow: var(--in); padding: 2px; }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
-.mini-win .sub { padding: 4px 4px 2px; }
+.sound-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 4px 3px; }
+.sound-row .sub { flex: 1; min-width: 12rem; }
 .progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .meter { height: 20px; background: var(--white); box-shadow: var(--in); padding: 3px; }
 .meter span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--title-a) 0 8px, transparent 8px 10px); }
@@ -305,9 +306,12 @@ select.input { appearance: auto; }
               <span class="tb-btns" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
             </div>
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/AN_R4pR1hck?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=AN_R4pR1hck&amp;playsinline=1&amp;rel=0" title="Party video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <iframe id="yt" src="https://www.youtube.com/embed/AN_R4pR1hck?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=AN_R4pR1hck&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="Party video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
-            <p class="sub">Starts muted, because browsers block sound until you click. Click the speaker in the video to turn it up.</p>
+            <div class="sound-row">
+              <button class="btn yellow" type="button" id="sound-on">&#128266; Turn on the sound</button>
+              <p class="sub" id="sound-note">Browsers start videos muted. The sound comes on at your first click anywhere on the page.</p>
+            </div>
           </div>
 
           <form class="box" id="form" autocomplete="off">
@@ -439,6 +443,31 @@ select.input { appearance: auto; }
 
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLzRjPiiq4Nbva8ifVSRhlQmGmMmvg7S20MyekksHRAxbxLMVv/exec';
+
+(() => {
+  let player = null, ready = false, wantSound = false, done = false;
+  const btn = document.getElementById('sound-on');
+  const note = document.getElementById('sound-note');
+  const apply = () => {
+    if (!wantSound || !ready || done) return;
+    done = true;
+    player.unMute();
+    player.setVolume(80);
+    player.playVideo();
+    btn.hidden = true;
+    note.textContent = 'Sound is on. Use the controls in the video to pause or change the volume.';
+    ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.removeEventListener(t, ask, true));
+  };
+  const ask = () => { wantSound = true; apply(); };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, ask, true));
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('yt', { events: { onReady: () => { ready = true; apply(); } } });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => { btn.hidden = true; note.textContent = 'Click the speaker in the video to turn the sound on.'; };
+  document.head.append(s);
+})();
 
 (() => {
   const CATALOG = [
