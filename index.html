@@ -281,10 +281,6 @@ select.input { appearance: auto; }
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
-<button class="head-fx" id="head-fx" type="button" hidden aria-label="Click to make the head disappear">
-  <span class="head-spin"><img src="head.png" alt="" width="208" height="272"></span>
-  <span class="head-text">HAPPY 2027!</span>
-</button>
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
   <div class="win splash-win">
     <div class="titlebar">
@@ -508,37 +504,53 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   };
   const ask = () => { wantSound = true; apply(); };
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, ask, true));
-  const fx = document.getElementById('head-fx');
+  const MAX_HEADS = 40;
   const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let x = 0, y = 0, vx = 0, vy = 0, raf = 0, lastT = 0;
-  const place = () => { fx.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; };
+  const heads = [];
+  let raf = 0, lastT = 0;
+  const place = h => { h.el.style.transform = `translate(${Math.round(h.x)}px, ${Math.round(h.y)}px)`; };
   const roam = t => {
-    if (fx.hidden) return;
+    if (!heads.length) { raf = 0; return; }
     const dt = lastT ? Math.min(50, t - lastT) : 16;
     lastT = t;
-    const maxX = Math.max(0, innerWidth - fx.offsetWidth), maxY = Math.max(0, innerHeight - fx.offsetHeight);
-    x += vx * dt; y += vy * dt;
-    if (x <= 0) { x = 0; vx = Math.abs(vx); } else if (x >= maxX) { x = maxX; vx = -Math.abs(vx); }
-    if (y <= 0) { y = 0; vy = Math.abs(vy); } else if (y >= maxY) { y = maxY; vy = -Math.abs(vy); }
-    place();
+    for (const h of heads) {
+      if (h.popping) continue;
+      const maxX = Math.max(0, innerWidth - h.el.offsetWidth), maxY = Math.max(0, innerHeight - h.el.offsetHeight);
+      h.x += h.vx * dt; h.y += h.vy * dt;
+      if (h.x <= 0) { h.x = 0; h.vx = Math.abs(h.vx); } else if (h.x >= maxX) { h.x = maxX; h.vx = -Math.abs(h.vx); }
+      if (h.y <= 0) { h.y = 0; h.vy = Math.abs(h.vy); } else if (h.y >= maxY) { h.y = maxY; h.vy = -Math.abs(h.vy); }
+      place(h);
+    }
     raf = requestAnimationFrame(roam);
   };
+  const pop = h => {
+    if (h.popping) return;
+    h.popping = true;
+    h.el.classList.add('pop');
+    setTimeout(() => { h.el.remove(); const i = heads.indexOf(h); if (i >= 0) heads.splice(i, 1); }, 350);
+  };
   document.getElementById('toast-btn').addEventListener('click', () => {
-    if (!fx.hidden) return;
-    fx.classList.remove('pop');
-    fx.hidden = false;
-    x = (innerWidth - fx.offsetWidth) / 2;
-    y = (innerHeight - fx.offsetHeight) / 3;
-    const angle = Math.random() * Math.PI * 2;
-    vx = Math.cos(angle) * 0.2; vy = Math.sin(angle) * 0.2;
-    place();
-    if (!still) { lastT = 0; raf = requestAnimationFrame(roam); }
-  });
-  fx.addEventListener('click', () => {
-    if (fx.classList.contains('pop')) return;
-    cancelAnimationFrame(raf);
-    fx.classList.add('pop');
-    setTimeout(() => { fx.hidden = true; fx.classList.remove('pop'); }, 350);
+    const live = heads.filter(h => !h.popping);
+    if (live.length >= MAX_HEADS) pop(live[0]);
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'head-fx';
+    el.setAttribute('aria-label', 'Click to make this head disappear');
+    el.innerHTML = '<span class="head-spin"><img src="head.png" alt="" width="208" height="272"></span><span class="head-text">HAPPY 2027!</span>';
+    el.querySelector('.head-spin').style.animationDelay = `-${(Math.random() * 1.6).toFixed(2)}s`;
+    document.body.append(el);
+    const angle = Math.random() * Math.PI * 2, speed = 0.14 + Math.random() * 0.14;
+    const h = {
+      el, popping: false,
+      x: (innerWidth - el.offsetWidth) / 2 + (Math.random() - 0.5) * 120,
+      y: (innerHeight - el.offsetHeight) / 3 + (Math.random() - 0.5) * 80,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+    };
+    if (still) { h.x = Math.random() * Math.max(0, innerWidth - el.offsetWidth); h.y = Math.random() * Math.max(0, innerHeight - el.offsetHeight); }
+    heads.push(h);
+    place(h);
+    el.addEventListener('click', () => pop(h));
+    if (!still && !raf) { lastT = 0; raf = requestAnimationFrame(roam); }
   });
   const splash = document.getElementById('splash');
   const enter = document.getElementById('enter');
