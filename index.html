@@ -505,6 +505,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   const ask = () => { wantSound = true; apply(); };
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, ask, true));
   const MAX_HEADS = 40;
+  const HEAD_IMAGES = ['head.png', 'head2.png', 'head3.png', 'head4.png'];
   const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const heads = [];
   let raf = 0, lastT = 0;
@@ -536,7 +537,8 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
     el.type = 'button';
     el.className = 'head-fx';
     el.setAttribute('aria-label', 'Click to make this head disappear');
-    el.innerHTML = '<span class="head-spin"><img src="head.png" alt="" width="208" height="272"></span><span class="head-text">HAPPY 2027!</span>';
+    el.innerHTML = '<span class="head-spin"><img alt="" width="208" height="272"></span><span class="head-text">HAPPY 2027!</span>';
+    el.querySelector('img').src = HEAD_IMAGES[Math.floor(Math.random() * HEAD_IMAGES.length)];
     el.querySelector('.head-spin').style.animationDelay = `-${(Math.random() * 1.6).toFixed(2)}s`;
     document.body.append(el);
     const angle = Math.random() * Math.PI * 2, speed = 0.14 + Math.random() * 0.14;
