@@ -223,6 +223,11 @@ tfoot td { font-weight: bold; background: var(--win); box-shadow: var(--out); }
 .mini-win { max-width: none; margin: 0; box-shadow: var(--out), 4px 4px 0 var(--panel-deep); }
 .video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; box-shadow: var(--in); padding: 2px; }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.splash { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background-color: rgba(10, 14, 46, 0.88); background-image: var(--fireworks); background-size: 220px 180px; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+.splash-win { width: 100%; max-width: 440px; margin: 0; }
+.splash-body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 16px 24px; text-align: center; }
+.splash-mark { font-size: 64px; color: var(--panel); text-shadow: 3px 3px 0 var(--yellow), 5px 5px 0 var(--pink); }
+.splash-title { font-family: var(--pixel); font-size: 20px; }
 .edit-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--pressed); border: 1px solid var(--black); font-size: 13px; font-weight: bold; }
 .edit-bar span { flex: 1; min-width: 12rem; }
 .edit-bar.match { background: var(--yellow); }
@@ -263,6 +268,20 @@ select.input { appearance: auto; }
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+  <div class="win splash-win">
+    <div class="titlebar">
+      <span class="tt">toast.exe</span>
+      <span class="tb-btns" aria-hidden="true"><span>&times;</span></span>
+    </div>
+    <div class="splash-body">
+      <div class="wordmark splash-mark">toast<span class="bang">!</span></div>
+      <p id="splash-title" class="splash-title">Welcome to the NYE 2027 party page</p>
+      <p class="sub">&#128266; Sound on. Turn up your speakers.</p>
+      <button class="btn big" type="button" id="enter">ENTER &#9654;</button>
+    </div>
+  </div>
+</div>
 <div class="win">
   <div class="titlebar">
     <span class="tt">
@@ -464,6 +483,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
     done = true;
     player.unMute();
     player.setVolume(80);
+    player.seekTo(0, true);
     player.playVideo();
     btn.hidden = true;
     note.textContent = 'Sound is on. Use the controls in the video to pause or change the volume.';
@@ -471,6 +491,10 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnFKEqf7yM2q0DMQWLz
   };
   const ask = () => { wantSound = true; apply(); };
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, ask, true));
+  const splash = document.getElementById('splash');
+  const enter = document.getElementById('enter');
+  enter.addEventListener('click', () => { ask(); splash.hidden = true; });
+  enter.focus();
   window.onYouTubeIframeAPIReady = () => {
     player = new YT.Player('yt', { events: { onReady: () => { ready = true; apply(); } } });
   };
