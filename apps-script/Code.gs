@@ -1,3 +1,4 @@
+const SPREADSHEET_ID = '1sEfHn1uIk3fIhrAmTNuwAJ_7v2pAPlG-a3sV50TthBU';
 const SHEET_NAME = 'Answers';
 const HEADERS = ['key', 'tokenHash', 'name', 'picks', 'custom', 'amount', 'driver', 'avoid', 'bring', 'notes', 'updatedAt'];
 const MAX_ROWS = 300;
@@ -55,7 +56,7 @@ function doPost(e) {
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
